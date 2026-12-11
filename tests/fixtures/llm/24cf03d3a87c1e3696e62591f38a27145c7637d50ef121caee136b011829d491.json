@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"battery_zero\",\n  \"language\": \"de\",\n  \"entities\": {},\n  \"tools\": [\n    {\n      \"name\": \"get_device_health\",\n      \"query\": \"\"\n    }\n  ]\n}",
+ "latency_s": 0.772,
+ "tokens_in": 585,
+ "tokens_out": 60
+}

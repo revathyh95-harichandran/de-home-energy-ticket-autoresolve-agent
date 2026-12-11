@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"installation_scheduling\",\n  \"reply_draft\": \"The customer is asking for an update on their solar order after waiting for two weeks. The current installation status is site_survey and no installation date is scheduled yet. Please contact the customer and arrange the next steps for their installation.\",\n  \"case_summary\": \"Customer asking for installation update.\\nStatus is site_survey with no scheduled date.\\nRoute to installation scheduling team for follow-up.\",\n  \"facts_used\": [\n    \"status: site_survey\",\n    \"scheduled_date: null\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 2.033,
+ "tokens_in": 625,
+ "tokens_out": 149
+}

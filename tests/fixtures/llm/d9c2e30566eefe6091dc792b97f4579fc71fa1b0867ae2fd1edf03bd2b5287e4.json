@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"contract_change\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"product\": \"Speicher\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"get_account\",\n      \"query\": \"\"\n    }\n  ]\n}",
+ "latency_s": 1.142,
+ "tokens_in": 601,
+ "tokens_out": 70
+}

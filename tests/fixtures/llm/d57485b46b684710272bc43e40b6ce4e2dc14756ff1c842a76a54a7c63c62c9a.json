@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"metering_grid\",\n  \"reply_draft\": \"Hallo Kolleginnen und Kollegen, die Auszahlung für den eingespeisten Solarstrom ist für die Monate 2026-10, 2026-09 und 2026-08 blockiert. Der Status lautet jeweils blocked_registration. Bitte den Netzbetreiberstatus prüfen.\",\n  \"case_summary\": \"Kunde wartet auf Auszahlung für Solarstrom.\\nZahlungsstatus für die Monate 2026-10, 2026-09 und 2026-08 ist blocked_registration.\\nAn Team metering_grid zur Klärung des Netzbetreiberstatus übergeben.\",\n  \"facts_used\": [\n    \"2026-10\",\n    \"2026-09\",\n    \"2026-08\",\n    \"blocked_registration\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 2.723,
+ "tokens_in": 856,
+ "tokens_out": 233
+}

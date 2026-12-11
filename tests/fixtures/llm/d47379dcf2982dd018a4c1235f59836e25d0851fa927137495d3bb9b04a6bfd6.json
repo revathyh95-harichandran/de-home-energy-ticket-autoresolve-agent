@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"metering_grid\",\n  \"reply_draft\": \"Der Kunde hat den Zählerstand für den Zähler 1ESY8143313 mitgeteilt. Bitte den Zählerstand 26152 im System erfassen. Dies ist ein Standardvorgang für die Zählerstandserfassung.\",\n  \"case_summary\": \"Issue: Zählerstand mitgeteilt.\\nFacts found: Zähler 1ESY8143313, Stand 26152.\\nSuggested next step: Zählerstand im System eintragen.\",\n  \"facts_used\": [\n    \"1ESY8143313\",\n    \"26152\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.352,
+ "tokens_in": 626,
+ "tokens_out": 185
+}

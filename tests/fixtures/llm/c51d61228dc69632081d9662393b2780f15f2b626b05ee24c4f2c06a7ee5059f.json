@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"metering_grid\",\n  \"reply_draft\": \"Hallo Team, der Kunde möchte den Zählerstand 37651 für den Zähler 1ESY8519469 übermitteln. Bitte tragen Sie diesen Stand im System ein und veranlassen Sie die weiteren Schritte.\",\n  \"case_summary\": \"Issue: Zählerstand übermitteln\\nFacts found: Zählerstand 37651 für Zähler 1ESY8519469\\nSuggested next step: An das Team metering_grid weiterleiten\",\n  \"facts_used\": [\n    \"37651\",\n    \"1ESY8519469\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 4.413,
+ "tokens_in": 607,
+ "tokens_out": 185
+}

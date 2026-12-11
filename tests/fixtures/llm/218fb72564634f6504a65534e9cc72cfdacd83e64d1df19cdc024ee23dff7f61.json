@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ESCALATE\",\n  \"team\": null,\n  \"reply_draft\": \"\",\n  \"case_summary\": \"Issue: Kündigung des Vertrags wegen unzufriedenstellendem Service.\\nFacts found: Keine spezifischen Daten oder Relevanteinträge im Lookup gefunden.\\nSuggested next step: Eskalation zur manuellen Bearbeitung durch das Team.\",\n  \"facts_used\": [],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.961,
+ "tokens_in": 614,
+ "tokens_out": 103
+}

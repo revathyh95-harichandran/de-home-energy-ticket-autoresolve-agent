@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"field_service\",\n  \"reply_draft\": \"Der Kunde meldet einen leeren Batteriespeicher. Da der Fehlercode E312 vorliegt, muss das Field Service Team den Vorfall vor Ort prüfen.\",\n  \"case_summary\": \"Issue: Battery not storing energy.\\nFacts found: Error code E312 present.\\nSuggested next step: Route to field service.\",\n  \"facts_used\": [\n    \"E312\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 7.088,
+ "tokens_in": 724,
+ "tokens_out": 127
+}

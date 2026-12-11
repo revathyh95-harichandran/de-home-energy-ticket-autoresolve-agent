@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"field_service\",\n  \"reply_draft\": \"Der Wechselrichter wurde seit 76.2 Stunden nicht mehr gesehen und zeigt keine Fehlercodes. Bitte prüfen Sie den Standort vor Ort.\",\n  \"case_summary\": \"Issue: Batterie leer und Inverter nicht erreichbar\\nFacts found: 76.2 hours since inverter seen, error codes none\\nSuggested next step: Route to field service\",\n  \"facts_used\": [\n    \"76.2\",\n    \"0\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 6.223,
+ "tokens_in": 708,
+ "tokens_out": 138
+}

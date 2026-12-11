@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"installation_scheduling\",\n  \"reply_draft\": \"Please check the status of the installation. The current status is site_survey and it is blocked due to missing_documents. Please contact the customer to resolve the missing documents and schedule a date.\",\n  \"case_summary\": \"Issue: Customer is inquiring about the installation date.\\nFacts found: Installation status is site_survey and blocked by missing_documents.\\nSuggested next step: Route to installation scheduling to resolve missing documents.\",\n  \"facts_used\": [\n    \"status: site_survey\",\n    \"scheduled_date: null\",\n    \"blocked_reason: missing_documents\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 0.776,
+ "tokens_in": 662,
+ "tokens_out": 166
+}

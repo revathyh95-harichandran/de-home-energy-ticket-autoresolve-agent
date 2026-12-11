@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"metering_grid\",\n  \"reply_draft\": \"Kunde hat den aktuellen Zählerstand übermittelt. Bitte den Zählerstand 21207 kWh für den Zähler 1ESY8546368 im System erfassen.\",\n  \"case_summary\": \"Zählerstand mitgeteilt.\\nZählerstand: 21207 kWh, Zähler: 1ESY8546368.\\nWeiterleitung an den Netzbetreiber/Messstellenbetreiber zur Erfassung.\",\n  \"facts_used\": [\n    \"21207 kWh\",\n    \"1ESY8546368\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 4.478,
+ "tokens_in": 621,
+ "tokens_out": 177
+}

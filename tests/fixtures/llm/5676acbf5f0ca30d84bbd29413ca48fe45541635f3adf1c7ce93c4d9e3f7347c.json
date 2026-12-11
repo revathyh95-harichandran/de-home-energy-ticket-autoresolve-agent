@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"product_question\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"issue\": \"wallbox charging slowly in solar mode\",\n    \"question\": \"how does the dynamic tariff work\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"search_help_center\",\n      \"query\": \"Wallbox Solarmodus langsam\"\n    },\n    {\n      \"name\": \"search_help_center\",\n      \"query\": \"dynamischer Tarif\"\n    }\n  ]\n}",
+ "latency_s": 0.676,
+ "tokens_in": 616,
+ "tokens_out": 125
+}

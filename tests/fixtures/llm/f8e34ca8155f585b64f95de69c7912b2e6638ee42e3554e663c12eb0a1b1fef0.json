@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"contract_changes\",\n  \"reply_draft\": \"Der Kunde wünscht ein Angebot zur Nachrüstung eines Speichers für seine bestehende Anlage.\",\n  \"case_summary\": \"Anfrage zur Speicher-Nachrüstung\\nKunde hat Tarif fixed und eine PV-Anlage ohne Angabe zur Speichernachrüstung im Lookup.\\nWeiterleitung an die Vertragsabteilung zur Erstellung eines Angebots.\",\n  \"facts_used\": [\n    \"tariff: fixed\",\n    \"pv_kwp: 8.7\",\n    \"battery_kwh: 10.0\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 4.713,
+ "tokens_in": 690,
+ "tokens_out": 157
+}

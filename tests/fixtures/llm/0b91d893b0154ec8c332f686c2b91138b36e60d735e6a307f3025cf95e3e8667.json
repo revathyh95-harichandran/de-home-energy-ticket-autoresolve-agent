@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ESCALATE\",\n  \"team\": null,\n  \"reply_draft\": \"\",\n  \"case_summary\": \"Customer threatened to contact consumer protection agency.\\nLegal or cancellation threat detected in ticket intent.\\nEscalating case per safety and legal policy.\",\n  \"facts_used\": [],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.536,
+ "tokens_in": 589,
+ "tokens_out": 82
+}

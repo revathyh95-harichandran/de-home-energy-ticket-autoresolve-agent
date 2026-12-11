@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"installation_date\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"customer_number\": \"[CUSTOMER_NUMBER]\",\n    \"location\": \"Perleberg\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"get_installation_status\"\n    }\n  ]\n}",
+ "latency_s": 2.149,
+ "tokens_in": 621,
+ "tokens_out": 79
+}

@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"installation_date\",\n  \"language\": \"en\",\n  \"entities\": {},\n  \"tools\": [\n    {\n      \"name\": \"get_installation_status\",\n      \"query\": \"\"\n    }\n  ]\n}",
+ "latency_s": 0.831,
+ "tokens_in": 629,
+ "tokens_out": 60
+}

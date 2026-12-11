@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"product_question\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"topic\": \"dynamischer Tarif\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"search_help_center\",\n      \"query\": \"dynamischer Tarif\"\n    }\n  ]\n}",
+ "latency_s": 0.554,
+ "tokens_in": 599,
+ "tokens_out": 77
+}

@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"contract_changes\",\n  \"reply_draft\": \"Kunde zieht um und fragt nach dem Verbleib des Vertrags und der PV-Anlage. Vertrag und Anlage müssen im Rahmen des Umzugs angepasst oder übertragen werden. Bitte den Umzugsprozess einleiten.\",\n  \"case_summary\": \"Issue: Umzug und Vertragsaenderung\\nFacts found: Kunde zieht um, hat Vertrag und PV-Anlage\\nSuggested next step: Umzug im System erfassen\",\n  \"facts_used\": [\n    \"contract_change\",\n    \"de\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 5.37,
+ "tokens_in": 716,
+ "tokens_out": 151
+}

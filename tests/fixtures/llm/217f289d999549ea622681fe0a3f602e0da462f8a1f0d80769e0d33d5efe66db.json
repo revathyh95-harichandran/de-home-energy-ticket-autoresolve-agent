@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"metering_grid\",\n  \"reply_draft\": \"Das Projekt befindet sich im Status installation_scheduled für den 2027-01-16, allerdings gibt es einen Blockierungsgrund (waiting_for_grid_operator). Bitte prüfen Sie die Netzbetreiber-Freigabe, um das Projekt voranzutreiben.\",\n  \"case_summary\": \"Kunde fragt nach dem Stand der Installation.\\nStatus ist installation_scheduled für 2027-01-16, blockiert durch waiting_for_grid_operator.\\nWeiterleitung an metering_grid zur Klärung mit dem Netzbetreiber.\",\n  \"facts_used\": [\n    \"installation_scheduled\",\n    \"2027-01-16\",\n    \"waiting_for_grid_operator\"\n  ],\n  \"confidence\": 1\n}",
+ "latency_s": 1.153,
+ "tokens_in": 668,
+ "tokens_out": 205
+}

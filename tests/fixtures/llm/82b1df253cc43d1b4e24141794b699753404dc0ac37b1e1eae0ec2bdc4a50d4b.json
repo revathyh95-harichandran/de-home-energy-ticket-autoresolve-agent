@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"cancellation_legal\",\n  \"language\": \"de\",\n  \"entities\": {},\n  \"tools\": []\n}",
+ "latency_s": 0.511,
+ "tokens_in": 606,
+ "tokens_out": 34
+}

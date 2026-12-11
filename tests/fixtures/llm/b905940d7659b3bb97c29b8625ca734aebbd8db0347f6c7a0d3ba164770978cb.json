@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ESCALATE\",\n  \"team\": null,\n  \"reply_draft\": \"\",\n  \"case_summary\": \"Issue: Drohung mit rechtlichen Schritten und offizielle Beschwerde.\\nFacts found: Keine spezifischen Daten im Lookup vorhanden.\\nSuggested next step: Eskalation an das Management zur rechtlichen Prüfung.\",\n  \"facts_used\": [],\n  \"confidence\": 1.0\n}",
+ "latency_s": 0.681,
+ "tokens_in": 611,
+ "tokens_out": 97
+}

@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"AUTO_RESOLVE\",\n  \"team\": null,\n  \"reply_draft\": \"Nutzen Sie 'Passwort vergessen' auf dem Login-Bildschirm. Kommt keine E-Mail, prüfen Sie den Spam-Ordner (HC-10). Bei weiteren Fragen besuchen Sie unser Hilfe-Center.\",\n  \"case_summary\": \"Kunde kann sich nicht mehr in der App anmelden.\\nPasswort wird nicht akzeptiert.\\nHilfe-Center Artikel HC-10 wurde zur Lösung bereitgestellt.\",\n  \"facts_used\": [\n    \"HC-10\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 0.76,
+ "tokens_in": 795,
+ "tokens_out": 144
+}

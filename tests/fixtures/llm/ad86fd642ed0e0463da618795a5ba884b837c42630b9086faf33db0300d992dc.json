@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"installation_date\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"location\": \"Königs Wusterhausen\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"get_installation_status\"\n    }\n  ]\n}",
+ "latency_s": 4.681,
+ "tokens_in": 618,
+ "tokens_out": 70
+}

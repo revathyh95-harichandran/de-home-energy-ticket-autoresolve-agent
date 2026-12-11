@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"AUTO_RESOLVE\",\n  \"team\": null,\n  \"reply_draft\": \"Im Solarmodus lädt die Wallbox nur mit Überschuss, weshalb es an trüben Tagen langsamer geht (HC-08). Wechseln Sie einfach in den Schnellmodus, wenn Sie das Auto bald brauchen. Informationen zum dynamischen Tarif finden Sie ebenfalls in unserem Hilfebereich (HC-08).\",\n  \"case_summary\": \"Issue: Wallbox lädt langsam im Solarmodus und Frage zum dynamischen Tarif\\nFacts found: Passender Hilfebereichsartikel HC-08 gefunden\\nSuggested next step: Automatisch lösen durch Verweis auf Artikel HC-08\",\n  \"facts_used\": [\n    \"HC-08\"\n  ],\n  \"confidence\": 0.95\n}",
+ "latency_s": 1.49,
+ "tokens_in": 826,
+ "tokens_out": 187
+}

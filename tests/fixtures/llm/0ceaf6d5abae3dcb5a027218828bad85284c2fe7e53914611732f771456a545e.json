@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"AUTO_RESOLVE\",\n  \"team\": null,\n  \"reply_draft\": \"Der Aufbau Ihres Systems ist verbindlich für den 2027-02-08 geplant. Bitte haben Sie bis zu diesem Termin noch etwas Geduld. Weitere Informationen hierzu finden Sie in unserem Hilfebereich (HC-01).\",\n  \"case_summary\": \"Kunde fragt nach Installationsdatum.\\nStatus ist installation_scheduled für den 2027-02-08 ohne Blockierungen.\\nTicket wird automatisch mit dem geplanten Datum gelöst.\",\n  \"facts_used\": [\n    \"installation_scheduled\",\n    \"2027-02-08\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.047,
+ "tokens_in": 631,
+ "tokens_out": 173
+}

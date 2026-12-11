@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"field_service\",\n  \"reply_draft\": \"Der Wechselrichter wurde seit mehr als 24 Stunden nicht mehr gesehen (Stunden seit letztem Kontakt: 122.7). Bitte prüfen Sie die Verbindung vor Ort und leiten Sie einen Außendiensteinsatz ein.\",\n  \"case_summary\": \"Kunde meldet leeren Batteriespeicher.\\nWechselrichter seit 122.7 Stunden offline.\\nWeiterleitung an den Außendienst zur Prüfung.\",\n  \"facts_used\": [\n    \"hours_since_inverter_seen: 122.7\",\n    \"error_codes: []\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.303,
+ "tokens_in": 695,
+ "tokens_out": 169
+}

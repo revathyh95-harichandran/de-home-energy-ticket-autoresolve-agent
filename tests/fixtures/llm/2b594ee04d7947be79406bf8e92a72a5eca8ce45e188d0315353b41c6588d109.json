@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"installation_scheduling\",\n  \"reply_draft\": \"Hallo Kolleginnen und Kollegen, der Kunde wartet auf einen Installationstermin. Der aktuelle Status ist site_survey und es ist noch kein Termin eingetragen. Bitte prüfen und die Terminierung veranlassen.\",\n  \"case_summary\": \"Kunde fragt nach Installationstermin\\nStatus ist site_survey ohne geplantes Datum\\nWeiterleitung an installation_scheduling zur Klärung\",\n  \"facts_used\": [\n    \"status: site_survey\",\n    \"scheduled_date: null\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 0.866,
+ "tokens_in": 640,
+ "tokens_out": 151
+}

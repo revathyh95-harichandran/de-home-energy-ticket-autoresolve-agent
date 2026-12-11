@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"field_service\",\n  \"reply_draft\": \"Das Gerät weist den Fehlercode E101 auf und benötigt einen Außendiensteinsatz. Bitte prüfen Sie den Wechselrichter und beheben Sie den Fehler vor Ort.\",\n  \"case_summary\": \"Kunde meldet leeren Akku.\\nFehlercode E101 wurde im System festgestellt.\\nWeiterleitung an den Außendienst zur Fehlerbehebung.\",\n  \"facts_used\": [\n    \"E101\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 0.916,
+ "tokens_in": 740,
+ "tokens_out": 137
+}

@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"product_question\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"issue\": \"login failed\",\n    \"component\": \"app\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"search_help_center\",\n      \"query\": \"Passwort zurücksetzen App Login\"\n    }\n  ]\n}",
+ "latency_s": 0.925,
+ "tokens_in": 587,
+ "tokens_out": 87
+}

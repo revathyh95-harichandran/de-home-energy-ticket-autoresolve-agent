@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"meter_reading\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"meter_reading\": \"21207\",\n    \"meter_id\": \"1ESY8546368\"\n  },\n  \"tools\": []\n}",
+ "latency_s": 3.861,
+ "tokens_in": 619,
+ "tokens_out": 69
+}

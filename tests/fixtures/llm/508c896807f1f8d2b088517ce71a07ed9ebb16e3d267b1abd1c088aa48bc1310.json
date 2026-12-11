@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"AUTO_RESOLVE\",\n  \"team\": null,\n  \"reply_draft\": \"Ohne Notstrombox schaltet sich die Anlage bei Stromausfall aus Sicherheitsgründen ab (HC-21). Sie startet von selbst, wenn das Netz zurück ist (HC-21).\",\n  \"case_summary\": \"Kunde fragt nach Abschaltung der Anlage bei Stromausfall\\nRelevanter Hilfe-Center-Artikel HC-21 gefunden\\nAutomatische Antwort mit Erklärung gesendet\",\n  \"facts_used\": [\n    \"HC-21\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.011,
+ "tokens_in": 835,
+ "tokens_out": 145
+}

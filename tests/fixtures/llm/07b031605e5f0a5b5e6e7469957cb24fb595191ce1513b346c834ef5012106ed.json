@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"installation_scheduling\",\n  \"reply_draft\": \"Kunde fragt nach dem Termin für die Dacharbeiten. Der Status ist derzeit contract_signed und es ist noch kein Termin geplant. Bitte koordinieren Sie die Terminfindung mit dem Kunden.\",\n  \"case_summary\": \"Kunde fragt nach Termin für Dacharbeiten.\\nStatus ist contract_signed ohne geplanten Termin.\\nWeiterleitung an installation_scheduling zur Terminvereinbarung.\",\n  \"facts_used\": [\n    \"contract_signed\",\n    \"null\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 3.696,
+ "tokens_in": 634,
+ "tokens_out": 140
+}

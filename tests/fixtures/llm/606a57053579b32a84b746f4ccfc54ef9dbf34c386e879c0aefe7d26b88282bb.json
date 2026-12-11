@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"AUTO_RESOLVE\",\n  \"team\": null,\n  \"reply_draft\": \"Beim dynamischen Tarif folgt Ihr Preis stündlich dem Börsenpreis. Wenn Sie Strom nutzen, wenn er günstig ist, etwa nachts oder bei Wind, sinkt Ihre Rechnung (HC-03). Weitere Details finden Sie in unserem Hilfebereich.\",\n  \"case_summary\": \"Kfrage zum dynamischen Tarif\\nPassender Hilfsartikel HC-03 gefunden\\nAutomatische Beantwortung mit Artikel durchgeführt\",\n  \"facts_used\": [\n    \"HC-03\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.127,
+ "tokens_in": 800,
+ "tokens_out": 146
+}

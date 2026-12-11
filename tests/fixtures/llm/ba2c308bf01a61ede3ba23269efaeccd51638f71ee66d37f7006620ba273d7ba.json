@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"installation_date\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"down_payment\": \"paid\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"get_installation_status\"\n    }\n  ]\n}",
+ "latency_s": 3.141,
+ "tokens_in": 591,
+ "tokens_out": 67
+}

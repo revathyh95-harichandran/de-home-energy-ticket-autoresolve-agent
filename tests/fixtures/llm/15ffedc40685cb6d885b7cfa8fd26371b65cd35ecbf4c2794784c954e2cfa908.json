@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"contract_changes\",\n  \"reply_draft\": \"Customer is moving house and asked about their contract and solar system. Please review the account and assist with the moving process. Refer to article HC-11 for moving details.\",\n  \"case_summary\": \"Issue: customer is moving and asking about contract and solar system.\\nFacts found: intent is contract_change, account language is en, best help article is HC-11.\\nSuggested next step: route to contract changes team.\",\n  \"facts_used\": [\n    \"contract_change\",\n    \"en\",\n    \"HC-11\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 3.938,
+ "tokens_in": 889,
+ "tokens_out": 160
+}

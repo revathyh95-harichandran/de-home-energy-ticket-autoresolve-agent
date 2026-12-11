@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"field_service\",\n  \"reply_draft\": \"Der Inverter wurde seit mehr als 24 Stunden nicht mehr gesehen (Stunden seit letztem Kontakt: 96.4). Es liegen zwar keine Fehlercodes vor, aber aufgrund des Offline-Status ist ein Technikereinsatz erforderlich.\",\n  \"case_summary\": \"Kundenbeschwerde über leere Batterie.\\nInverter seit 96.4 Stunden offline, keine Fehlercodes.\\nWeiterleitung an den Außendienst zur Überprüfung.\",\n  \"facts_used\": [\n    \"96.4\",\n    \"0\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 1.255,
+ "tokens_in": 735,
+ "tokens_out": 159
+}

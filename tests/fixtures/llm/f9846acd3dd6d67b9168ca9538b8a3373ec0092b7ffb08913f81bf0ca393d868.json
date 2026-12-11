@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"feed_in_missing\",\n  \"language\": \"de\",\n  \"entities\": {\n    \"customer_number\": \"[CUSTOMER_NUMBER]\",\n    \"city\": \"Frankfurt (Oder)\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"get_feed_in_status\",\n      \"query\": \"\"\n    }\n  ]\n}",
+ "latency_s": 1.323,
+ "tokens_in": 626,
+ "tokens_out": 91
+}

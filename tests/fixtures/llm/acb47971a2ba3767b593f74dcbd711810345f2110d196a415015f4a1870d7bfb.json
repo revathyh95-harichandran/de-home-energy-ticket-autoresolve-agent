@@ -1,0 +1,6 @@
+{
+ "text": "{\n \"intent\": \"product_question\",\n \"language\": \"de\",\n \"entities\": {\n  \"topic\": \"Stromausfall\"\n },\n \"tools\": [\n  {\n   \"name\": \"search_help_center\",\n   \"query\": \"Stromausfall Anlage aus Ersatzstrom Notstrom\"\n  }\n ]\n}",
+ "latency_s": 5.146,
+ "tokens_in": 607,
+ "tokens_out": 77
+}

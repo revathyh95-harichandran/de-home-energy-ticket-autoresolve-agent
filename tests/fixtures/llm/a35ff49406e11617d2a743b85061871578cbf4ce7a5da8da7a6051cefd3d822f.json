@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"intent\": \"contract_change\",\n  \"language\": \"en\",\n  \"entities\": {\n    \"topic\": \"moving house\"\n  },\n  \"tools\": [\n    {\n      \"name\": \"get_account\",\n      \"query\": \"\"\n    },\n    {\n      \"name\": \"search_help_center\",\n      \"query\": \"moving house contract solar system\"\n    }\n  ]\n}",
+ "latency_s": 0.885,
+ "tokens_in": 602,
+ "tokens_out": 100
+}

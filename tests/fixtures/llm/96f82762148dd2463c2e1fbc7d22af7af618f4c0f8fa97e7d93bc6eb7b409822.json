@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ROUTE\",\n  \"team\": \"field_service\",\n  \"reply_draft\": \"Der Inverter wurde seit mehr als 24 Stunden nicht mehr gesehen (154.4 Stunden). Bitte prüfen Sie die Verbindung vor Ort.\",\n  \"case_summary\": \"Issue: Battery shows empty and nothing stored.\\nFacts found: Inverter not seen for 154.4 hours.\\nSuggested next step: Dispatch field service.\",\n  \"facts_used\": [\n    \"hours_since_inverter_seen: 154.4\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 0.901,
+ "tokens_in": 713,
+ "tokens_out": 141
+}

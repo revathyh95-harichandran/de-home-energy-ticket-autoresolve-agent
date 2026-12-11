@@ -1,0 +1,6 @@
+{
+ "text": "{\n  \"action\": \"ESCALATE\",\n  \"team\": null,\n  \"reply_draft\": \"\",\n  \"case_summary\": \"Issue: Threat of consumer protection agency involvement.\\nFacts found: Legal cancellation intent detected without further details in lookup.\\nSuggested next step: Escalate to legal or management team.\",\n  \"facts_used\": [\n    \"intent: cancellation_legal\"\n  ],\n  \"confidence\": 1.0\n}",
+ "latency_s": 4.099,
+ "tokens_in": 608,
+ "tokens_out": 101
+}
