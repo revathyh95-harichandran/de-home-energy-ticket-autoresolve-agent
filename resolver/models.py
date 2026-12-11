@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 Intent = Literal["installation_date", "battery_zero", "bill_higher", "feed_in_missing", "meter_reading",
                  "product_question", "contract_change", "cancellation_legal", "safety", "unknown"]
@@ -33,3 +33,11 @@ class Decision(BaseModel):
     case_summary: str = ""
     facts_used: list[str] = Field(default_factory=list)
     confidence: float = Field(ge=0, le=1)
+
+    @field_validator("team", mode="before")
+    @classmethod
+    def empty_team_is_none(cls, value):
+        """Models often write "null" or "" as text when there is no team; treat that as no team."""
+        if isinstance(value, str) and value.strip().lower() in ("", "null", "none", "n/a", "-"):
+            return None
+        return value

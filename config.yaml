@@ -37,6 +37,19 @@ model:
   price_source: https://ai.google.dev/gemini-api/docs/pricing
   price_checked_on: "2026-12-11"
 
+# Local model through Ollama (same OpenAI-compatible interface, runs on the laptop, no cost).
+model_local:
+  provider: ollama
+  model_id: qwen2.5:3b
+  base_url: http://localhost:11434/v1
+  api_key: ollama               # Ollama ignores the key; the client library needs a value
+  timeout_s: 60                 # a 3B model on a laptop CPU is slower than the hosted model
+  temperature: 0
+  requests_per_minute: 600
+  max_retries: 3
+  price_usd_per_1m_input: 0
+  price_usd_per_1m_output: 0
+
 agent:
   max_tool_calls: 5
   target_precision: 0.95       # the threshold is the lowest one that reaches this on the dev set

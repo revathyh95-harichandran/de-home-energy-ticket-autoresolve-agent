@@ -11,6 +11,12 @@ charts are added once the evaluation has run.
 - Synthetic data generator for a fictional provider (fixed seed): `python -m data_gen.generate`
 - Masking of personal data, the safety word rule, read-only lookup tools and rules mode through the
   full pipeline graph
+- Agent mode: a LangGraph state graph where a language model reads the masked ticket, picks lookups
+  from an allowlist and proposes an action; deterministic guardrails (safety, allowlist + confidence
+  threshold, grounding check, escalation words) have the last word; on any model failure the ticket falls
+  back to rules. Model answers are cached on disk. Hosted mode needs a free key in `.env`
+  (see `.env.example`); `agent_local` uses a local Ollama model.
+- API: `uvicorn api.main:app --reload` (`POST /tickets`, `GET /health`)
 - Tests: `python -m pytest -q` (no API key needed)
 
 ## Setup

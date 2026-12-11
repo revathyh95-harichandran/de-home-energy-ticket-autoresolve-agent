@@ -24,9 +24,11 @@ Intents:
 Lookup tools you may request (at most 5, read-only; the customer is filled in for you):
 {json.dumps(TOOLS, indent=1)}
 
-Return only JSON:
-{{"intent": "...", "language": "de" or "en", "entities": {{"short name": "value from the text"}},
-  "tools": [{{"name": "tool name", "query": "only for search_help_center"}}]}}
+Return only JSON with these keys:
+- "intent": exactly one intent name from the list above
+- "language": "de" or "en" (the language the customer wrote in)
+- "entities": object of short facts from the text, for example {{"meter_reading": "34567"}}
+- "tools": list of {{"name": tool name from the list, "query": search words (only for search_help_center)}}
 Request the lookups needed to answer: installation -> get_installation_status; battery -> get_device_health;
 bill -> get_billing_summary; feed-in -> get_feed_in_status; add search_help_center for an article to cite."""
 
@@ -53,9 +55,13 @@ write dates as YYYY-MM-DD. For ROUTE the reply is a draft for the colleague.
 case_summary: exactly 3 short lines (issue, facts found, suggested next step). facts_used: the values you used.
 confidence: 0 to 1, how sure you are that the action is right.
 
-Return only JSON:
-{"action": "AUTO_RESOLVE|ROUTE|ESCALATE", "team": "team or null", "reply_draft": "...",
- "case_summary": "...", "facts_used": ["..."], "confidence": 0.0}"""
+Do not greet by name and do not write placeholders like [NAME].
+
+Return only JSON with these keys:
+- "action": exactly one of "AUTO_RESOLVE", "ROUTE", "ESCALATE"
+- "team": for ROUTE exactly one of "installation_scheduling", "field_service", "billing", "metering_grid",
+  "contract_changes"; otherwise null
+- "reply_draft": text, "case_summary": text, "facts_used": list of strings, "confidence": number 0 to 1"""
 
 
 def understand_messages(masked_text: str) -> list[dict]:
