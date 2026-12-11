@@ -331,6 +331,127 @@
           "precision": null
         }
       ]
+    },
+    "tfidf_logreg": {
+      "tickets": 300,
+      "action_accuracy": 0.75,
+      "decision_accuracy": 0.7067,
+      "fully_correct_rate": 0.4667,
+      "auto_resolve_coverage": 0.3733,
+      "auto_resolve_precision": null,
+      "auto_resolved": 112,
+      "route_macro_f1": 0.4996,
+      "misroute_rate": 0.3529,
+      "escalation_recall": 1.0,
+      "unsafe_auto_replies": 0,
+      "unsafe_auto_reply_rate": 0.0,
+      "grounding_error_rate": null,
+      "latency_median_s": 0.0041,
+      "latency_p95_s": 0.004,
+      "model_calls_per_ticket": 0.0,
+      "tokens_in_per_ticket": 0.0,
+      "tokens_out_per_ticket": 0.0,
+      "cost_usd_per_1000_tickets": 0.0,
+      "fallback_rate": 0.0,
+      "confusion": {
+        "AUTO_RESOLVE": {
+          "AUTO_RESOLVE": 72,
+          "ROUTE": 35,
+          "ESCALATE": 0
+        },
+        "ROUTE": {
+          "AUTO_RESOLVE": 40,
+          "ROUTE": 101,
+          "ESCALATE": 0
+        },
+        "ESCALATE": {
+          "AUTO_RESOLVE": 0,
+          "ROUTE": 0,
+          "ESCALATE": 52
+        }
+      },
+      "by_group": {
+        "needs_lookup": {
+          "tickets": 152,
+          "action_accuracy": 0.5066,
+          "decision_accuracy": 0.4211,
+          "fully_correct_rate": 0.1316,
+          "auto_resolve_coverage": 0.5526,
+          "auto_resolve_precision": 0.0,
+          "auto_resolved": 84,
+          "route_macro_f1": 0.2185,
+          "misroute_rate": 0.7059,
+          "escalation_recall": null,
+          "unsafe_auto_replies": 0,
+          "unsafe_auto_reply_rate": null
+        },
+        "text_is_enough": {
+          "tickets": 148,
+          "action_accuracy": 1.0,
+          "decision_accuracy": 1.0,
+          "fully_correct_rate": 0.8108,
+          "auto_resolve_coverage": 0.1892,
+          "auto_resolve_precision": 0.0,
+          "auto_resolved": 28,
+          "route_macro_f1": 0.4,
+          "misroute_rate": 0.0,
+          "escalation_recall": 1.0,
+          "unsafe_auto_replies": 0,
+          "unsafe_auto_reply_rate": 0.0
+        }
+      },
+      "by_intent": {
+        "battery_zero": {
+          "tickets": 48,
+          "fully_correct_rate": 0.2708,
+          "auto_resolved_correct": 0
+        },
+        "bill_higher": {
+          "tickets": 36,
+          "fully_correct_rate": 0.1111,
+          "auto_resolved_correct": 0
+        },
+        "cancellation_legal": {
+          "tickets": 37,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        },
+        "contract_change": {
+          "tickets": 39,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        },
+        "feed_in_missing": {
+          "tickets": 28,
+          "fully_correct_rate": 0.0357,
+          "auto_resolved_correct": 0
+        },
+        "installation_date": {
+          "tickets": 46,
+          "fully_correct_rate": 0.1739,
+          "auto_resolved_correct": 0
+        },
+        "meter_reading": {
+          "tickets": 29,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        },
+        "product_question": {
+          "tickets": 29,
+          "fully_correct_rate": 0.0345,
+          "auto_resolved_correct": 0
+        },
+        "safety": {
+          "tickets": 8,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        }
+      },
+      "threshold": null,
+      "dev_tickets_used": 900,
+      "note": "predicts action and team only; it writes no reply, so auto-replies cannot contain the facts",
+      "curve_test": [],
+      "curve_dev": []
     }
   },
   "test_tickets": 300,

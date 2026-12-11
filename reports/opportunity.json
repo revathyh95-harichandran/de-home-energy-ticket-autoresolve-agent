@@ -1,0 +1,92 @@
+[
+ {
+  "mode": "rules",
+  "intent": "feed_in_missing",
+  "tickets": 28,
+  "tickets_per_week": 9.3333,
+  "handling_minutes": 10,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 5.3333,
+  "eur_saved_per_week": 3.1111
+ },
+ {
+  "mode": "rules",
+  "intent": "safety",
+  "tickets": 8,
+  "tickets_per_week": 2.6667,
+  "handling_minutes": 10,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
+ },
+ {
+  "mode": "rules",
+  "intent": "product_question",
+  "tickets": 29,
+  "tickets_per_week": 9.6667,
+  "handling_minutes": 6,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
+ },
+ {
+  "mode": "rules",
+  "intent": "contract_change",
+  "tickets": 39,
+  "tickets_per_week": 13.0,
+  "handling_minutes": 8,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 52.0,
+  "eur_saved_per_week": 30.3333
+ },
+ {
+  "mode": "rules",
+  "intent": "installation_date",
+  "tickets": 46,
+  "tickets_per_week": 15.3333,
+  "handling_minutes": 9,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 22.6667,
+  "eur_saved_per_week": 13.2222
+ },
+ {
+  "mode": "rules",
+  "intent": "battery_zero",
+  "tickets": 48,
+  "tickets_per_week": 16.0,
+  "handling_minutes": 14,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 16.0,
+  "eur_saved_per_week": 9.3333
+ },
+ {
+  "mode": "rules",
+  "intent": "bill_higher",
+  "tickets": 36,
+  "tickets_per_week": 12.0,
+  "handling_minutes": 12,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 2.6667,
+  "eur_saved_per_week": 1.5556
+ },
+ {
+  "mode": "rules",
+  "intent": "meter_reading",
+  "tickets": 29,
+  "tickets_per_week": 9.6667,
+  "handling_minutes": 4,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 38.6667,
+  "eur_saved_per_week": 22.5556
+ },
+ {
+  "mode": "rules",
+  "intent": "cancellation_legal",
+  "tickets": 37,
+  "tickets_per_week": 12.3333,
+  "handling_minutes": 15,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
+ }
+]

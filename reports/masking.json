@@ -1,0 +1,14 @@
+{
+ "tickets": 1200,
+ "personal_values": 2979,
+ "left_after_masking": 0,
+ "by_kind": {
+  "name": 1072,
+  "email": 366,
+  "customer_number": 441,
+  "phone": 464,
+  "address": 295,
+  "postcode": 295,
+  "iban": 46
+ }
+}

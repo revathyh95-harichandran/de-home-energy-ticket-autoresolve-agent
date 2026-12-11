@@ -12,3 +12,15 @@ Ranked: unsafe auto-reply > wrong auto-reply > missed escalation > misroute > mi
 - **T00920**: routed to contract_changes instead of AUTO_RESOLVE. True intent `product_question`, understood as `product_question`; proposed ROUTE contract_changes. Tools: search_help_center. Guardrails: confidence below threshold.
 - **T00923**: routed to contract_changes instead of AUTO_RESOLVE. True intent `installation_date`, understood as `unknown`; proposed ROUTE contract_changes. Tools: none. Guardrails: none.
 - **T00925**: routed to contract_changes instead of field_service. True intent `battery_zero`, understood as `unknown`; proposed ROUTE contract_changes. Tools: none. Guardrails: none.
+
+## tfidf_logreg (160 tickets not fully right)
+- **T00906**: wrong auto-reply (wrong action or missing facts). True intent `product_question`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00909**: wrong auto-reply (wrong action or missing facts). True intent `product_question`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00910**: wrong auto-reply (wrong action or missing facts). True intent `installation_date`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00912**: wrong auto-reply (wrong action or missing facts). True intent `battery_zero`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00913**: wrong auto-reply (wrong action or missing facts). True intent `battery_zero`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00916**: wrong auto-reply (wrong action or missing facts). True intent `product_question`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00920**: wrong auto-reply (wrong action or missing facts). True intent `product_question`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00925**: wrong auto-reply (wrong action or missing facts). True intent `battery_zero`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00926**: wrong auto-reply (wrong action or missing facts). True intent `battery_zero`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.
+- **T00927**: wrong auto-reply (wrong action or missing facts). True intent `product_question`, understood as ``; proposed AUTO_RESOLVE . Tools: none. Guardrails: none.

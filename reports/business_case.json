@@ -1,0 +1,88 @@
+{
+ "label": "simulated, assumptions in config.yaml",
+ "mode": "rules",
+ "tickets": 1200,
+ "weeks": 12,
+ "factor": 1.0,
+ "before": {
+  "median_first_response_h": 3.33,
+  "p90_first_response_h": 9.73,
+  "mean_backlog_end_of_day": 16.5,
+  "max_backlog_end_of_day": 42,
+  "staff_hours": 197.3
+ },
+ "after": {
+  "median_first_response_h": 1.83,
+  "p90_first_response_h": 8.13,
+  "mean_backlog_end_of_day": 14.1,
+  "max_backlog_end_of_day": 42,
+  "staff_hours": 171.8
+ },
+ "hours_saved_per_month": 9.2,
+ "eur_saved_per_month": 322.0,
+ "sensitivity": [
+  {
+   "factor": 0.5,
+   "before": {
+    "median_first_response_h": 0.5,
+    "p90_first_response_h": 4.27,
+    "mean_backlog_end_of_day": 10.5,
+    "max_backlog_end_of_day": 42,
+    "staff_hours": 98.6
+   },
+   "after": {
+    "median_first_response_h": 0.4,
+    "p90_first_response_h": 3.7,
+    "mean_backlog_end_of_day": 10.3,
+    "max_backlog_end_of_day": 42,
+    "staff_hours": 86.9
+   },
+   "hours_saved_per_month": 4.2,
+   "eur_saved_per_month": 148.0
+  },
+  {
+   "factor": 1.0,
+   "before": {
+    "median_first_response_h": 3.33,
+    "p90_first_response_h": 9.73,
+    "mean_backlog_end_of_day": 16.5,
+    "max_backlog_end_of_day": 42,
+    "staff_hours": 197.3
+   },
+   "after": {
+    "median_first_response_h": 1.83,
+    "p90_first_response_h": 8.13,
+    "mean_backlog_end_of_day": 14.1,
+    "max_backlog_end_of_day": 42,
+    "staff_hours": 171.8
+   },
+   "hours_saved_per_month": 9.2,
+   "eur_saved_per_month": 322.0
+  },
+  {
+   "factor": 1.5,
+   "before": {
+    "median_first_response_h": 49.02,
+    "p90_first_response_h": 98.23,
+    "mean_backlog_end_of_day": 116.8,
+    "max_backlog_end_of_day": 232,
+    "staff_hours": 295.9
+   },
+   "after": {
+    "median_first_response_h": 17.57,
+    "p90_first_response_h": 32.95,
+    "mean_backlog_end_of_day": 49.3,
+    "max_backlog_end_of_day": 93,
+    "staff_hours": 256.7
+   },
+   "hours_saved_per_month": 14.2,
+   "eur_saved_per_month": 495.0
+  }
+ ],
+ "after_outcome_counts": {
+  "auto_ok": 0,
+  "auto_wrong": 0,
+  "route_ok": 412,
+  "manual": 788
+ }
+}

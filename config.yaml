@@ -76,6 +76,10 @@ assumptions:
   lookup_minutes_saved_on_route: 4   # a routed ticket arrives with the facts already looked up
   manual_lookup_minutes: [2, 2, 3, 1]  # CRM, installation planner, monitoring portal, billing (before/after picture)
   eur_per_agent_hour: 35
-  agents_on_shift: 3
+  # Queue replay (simulated): agents work Mon-Fri 08:00-16:00 and spend part of the shift on written tickets
+  # (the rest goes to phone calls and other work).
+  agents_on_shift: 2
+  shift_start_hour: 8
   shift_hours_per_day: 8
-  workdays_per_week: 5
+  ticket_hours_per_agent_per_day: 2
+  sensitivity_factors: [0.5, 1.0, 1.5]

@@ -19,7 +19,8 @@ def add_correct_flags(rows: pd.DataFrame) -> pd.DataFrame:
     rows["team_ok"] = (rows["action"] != "ROUTE") | (rows["team"] == rows["true_team"])
     rows["facts_ok"] = [
         facts_present(reply or "", json.loads(facts)) if action == "AUTO_RESOLVE" else True
-        for reply, facts, action in zip(rows["reply"], rows["key_facts"], rows["action"], strict=True)]
+        for reply, facts, action in zip(rows["reply"], rows["key_facts"], rows["action"], strict=True)
+    ]
     rows["decision_ok"] = rows["action_ok"] & rows["team_ok"]
     rows["fully_ok"] = rows["decision_ok"] & rows["facts_ok"]
     return rows
@@ -78,17 +79,21 @@ def confusion(rows: pd.DataFrame) -> dict:
 
 def by_group(rows: pd.DataFrame) -> dict:
     """The key split: tickets whose answer needs an account lookup vs tickets where the text is enough."""
-    return {"needs_lookup": core_kpis(rows[rows["needs_lookup"]]),
-            "text_is_enough": core_kpis(rows[~rows["needs_lookup"]])}
+    return {
+        "needs_lookup": core_kpis(rows[rows["needs_lookup"]]),
+        "text_is_enough": core_kpis(rows[~rows["needs_lookup"]]),
+    }
 
 
 def by_intent(rows: pd.DataFrame) -> dict:
     """Volume and correct share per true intent (feeds the opportunity ranking)."""
     out = {}
     for intent, part in rows.groupby("true_intent"):
-        out[str(intent)] = {"tickets": int(len(part)),
-                            "fully_correct_rate": safe_ratio(part["fully_ok"].sum(), len(part)),
-                            "auto_resolved_correct": int((part["fully_ok"] & (part["action"] == "AUTO_RESOLVE")).sum())}
+        out[str(intent)] = {
+            "tickets": int(len(part)),
+            "fully_correct_rate": safe_ratio(part["fully_ok"].sum(), len(part)),
+            "auto_resolved_correct": int((part["fully_ok"] & (part["action"] == "AUTO_RESOLVE")).sum()),
+        }
     return out
 
 
@@ -98,8 +103,13 @@ def precision_coverage_curve(rows: pd.DataFrame, thresholds: list[float]) -> lis
     for t in thresholds:
         sent = rows[(rows["raw_auto_allowed"]) & (rows["confidence"] >= t)]
         good = sent["true_action"].eq("AUTO_RESOLVE") & sent["raw_facts_ok"]
-        curve.append({"threshold": t, "coverage": safe_ratio(len(sent), len(rows)),
-                      "precision": safe_ratio(good.sum(), len(sent))})
+        curve.append(
+            {
+                "threshold": t,
+                "coverage": safe_ratio(len(sent), len(rows)),
+                "precision": safe_ratio(good.sum(), len(sent)),
+            }
+        )
     return curve
 
 

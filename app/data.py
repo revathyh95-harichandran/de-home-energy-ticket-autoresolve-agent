@@ -42,8 +42,9 @@ def record_review(state: dict, mode: str, status: str, edited_reply: str | None)
     save_proposal(proposal_record(state, mode))
     con = proposals_connection()
     try:
-        con.execute("UPDATE proposals SET status = ?, reviewed_at = ?, edited_reply = ? "
-                    "WHERE ticket_id = ? AND mode = ?",
-                    [status, datetime.now(), edited_reply, state["ticket"]["ticket_id"], mode])
+        con.execute(
+            "UPDATE proposals SET status = ?, reviewed_at = ?, edited_reply = ? WHERE ticket_id = ? AND mode = ?",
+            [status, datetime.now(), edited_reply, state["ticket"]["ticket_id"], mode],
+        )
     finally:
         con.close()

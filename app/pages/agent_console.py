@@ -9,11 +9,23 @@ from resolver.tickets import load_tickets
 st.title("Agent console")
 st.caption("Synthetic tickets from the held-out test weeks. Personal data is masked before any model step.")
 
-mode = st.radio("Mode", ["rules", "agent", "agent_local"], horizontal=True,
-                help="agent = hosted model (cached answers are replayed; new ones need a key). Rules needs nothing.")
+# A link like ?mode=agent&ticket=T00950 opens a given ticket (used for the README screenshot).
+MODES = ["rules", "agent", "agent_local"]
+wanted_mode = st.query_params.get("mode", "rules")
+mode = st.radio(
+    "Mode",
+    MODES,
+    horizontal=True,
+    index=MODES.index(wanted_mode) if wanted_mode in MODES else 0,
+    help="agent = hosted model (cached answers are replayed; new ones need a key). Rules needs nothing.",
+)
 tickets = load_tickets("test")
 labels = {t["ticket_id"]: f"{t['ticket_id']} · {t['subject']}" for t in tickets}
-ticket_id = st.selectbox("Ticket", list(labels), format_func=labels.get)
+ids = list(labels)
+wanted_ticket = st.query_params.get("ticket", ids[0])
+ticket_id = st.selectbox(
+    "Ticket", ids, index=ids.index(wanted_ticket) if wanted_ticket in ids else 0, format_func=labels.get
+)
 ticket = next(t for t in tickets if t["ticket_id"] == ticket_id)
 
 
@@ -43,8 +55,10 @@ with left:
 with right:
     st.subheader("4. Proposal")
     st.metric("Action", final["action"], final["team"] or "")
-    st.write(f"Intent: `{state['understanding']['intent']}` · confidence {decision.get('confidence', 0):.2f}"
-             + (" · **fallback to rules**" if state.get("fallback") else ""))
+    st.write(
+        f"Intent: `{state['understanding']['intent']}` · confidence {decision.get('confidence', 0):.2f}"
+        + (" · **fallback to rules**" if state.get("fallback") else "")
+    )
     for note in final["guardrail_notes"]:
         st.warning(f"Guardrail: {note}")
     st.text_area("Case summary", decision.get("case_summary", ""), height=100, disabled=True)

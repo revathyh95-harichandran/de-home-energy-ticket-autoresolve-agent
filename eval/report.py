@@ -5,9 +5,22 @@ import pandas as pd
 from resolver.config import load_config, repo_path
 
 MODE_ORDER = ["rules", "tfidf_logreg", "agent_local", "agent"]
-HEADLINE = ["action_accuracy", "decision_accuracy", "auto_resolve_coverage", "auto_resolve_precision",
-            "route_macro_f1", "misroute_rate", "escalation_recall", "unsafe_auto_reply_rate", "grounding_error_rate",
-            "latency_median_s", "latency_p95_s", "cost_usd_per_1000_tickets", "fallback_rate", "threshold"]
+HEADLINE = [
+    "action_accuracy",
+    "decision_accuracy",
+    "auto_resolve_coverage",
+    "auto_resolve_precision",
+    "route_macro_f1",
+    "misroute_rate",
+    "escalation_recall",
+    "unsafe_auto_reply_rate",
+    "grounding_error_rate",
+    "latency_median_s",
+    "latency_p95_s",
+    "cost_usd_per_1000_tickets",
+    "fallback_rate",
+    "threshold",
+]
 
 
 def fmt(value) -> str:
@@ -28,18 +41,30 @@ def eval_markdown(report: dict) -> str:
     """Turn eval.json into readable tables: headline KPIs, the lookup split, confusion tables."""
     modes = [m for m in MODE_ORDER if m in report["modes"]]
     cfg = load_config()["model"]
-    out = [f"# Evaluation on {report['test_tickets']} held-out test tickets",
-           f"Evaluated on {report['evaluated_on']}. Thresholds picked on dev tickets only "
-           f"(target precision {report['target_precision']}).",
-           f"Cost estimate uses the list price of the hosted model from {cfg['price_source']} "
-           f"(checked {cfg['price_checked_on']}); the free tier itself cost nothing.", "", "## Headline KPIs"]
+    out = [
+        f"# Evaluation on {report['test_tickets']} held-out test tickets",
+        f"Evaluated on {report['evaluated_on']}. Thresholds picked on dev tickets only "
+        f"(target precision {report['target_precision']}).",
+        f"Cost estimate uses the list price of the hosted model from {cfg['price_source']} "
+        f"(checked {cfg['price_checked_on']}); the free tier itself cost nothing.",
+        "",
+        "## Headline KPIs",
+    ]
     out.append(table([["KPI", *modes]] + [[k, *[fmt(report["modes"][m].get(k)) for m in modes]] for k in HEADLINE]))
     out += ["", "## Needs a lookup vs text is enough"]
     rows = [["mode", "group", "tickets", "decision_accuracy", "auto_resolve_coverage", "auto_resolve_precision"]]
     for m in modes:
         for group, k in report["modes"][m]["by_group"].items():
-            rows.append([m, group, str(k["tickets"]), fmt(k["decision_accuracy"]), fmt(k["auto_resolve_coverage"]),
-                         fmt(k["auto_resolve_precision"])])
+            rows.append(
+                [
+                    m,
+                    group,
+                    str(k["tickets"]),
+                    fmt(k["decision_accuracy"]),
+                    fmt(k["auto_resolve_coverage"]),
+                    fmt(k["auto_resolve_precision"]),
+                ]
+            )
     out.append(table(rows))
     for m in modes:
         conf = report["modes"][m]["confusion"]
@@ -66,8 +91,10 @@ def severity(row: pd.Series) -> tuple[float, str]:
 
 def failures_markdown(test_rows: dict[str, pd.DataFrame]) -> str:
     """List the 10 worst failures per mode with the reason and what the pipeline saw."""
-    out = ["# Worst failures on the test set", "Ranked: unsafe auto-reply > wrong auto-reply > missed escalation > "
-           "misroute > missed automation."]
+    out = [
+        "# Worst failures on the test set",
+        "Ranked: unsafe auto-reply > wrong auto-reply > missed escalation > misroute > missed automation.",
+    ]
     for mode in [m for m in MODE_ORDER if m in test_rows]:
         rows = test_rows[mode].copy()
         ranked = rows.apply(severity, axis=1, result_type="expand")
@@ -75,11 +102,13 @@ def failures_markdown(test_rows: dict[str, pd.DataFrame]) -> str:
         worst = rows[rows["severity"] > 0].sort_values(["severity", "ticket_id"], ascending=[False, True]).head(10)
         out += ["", f"## {mode} ({int((rows['severity'] > 0).sum())} tickets not fully right)"]
         for _, r in worst.iterrows():
-            out.append(f"- **{r['ticket_id']}**: {r['reason']}. True intent `{r['true_intent']}`, understood as "
-                       f"`{r['intent']}`; proposed {r['action']} {r['team'] if isinstance(r['team'], str) else ''}. "
-                       f"Tools: {r['tools'] or 'none'}. "
-                       f"Guardrails: {r['notes'] or 'none'}."
-                       + (f" Fallback: {r['fallback_reason']}." if r["fallback"] else ""))
+            out.append(
+                f"- **{r['ticket_id']}**: {r['reason']}. True intent `{r['true_intent']}`, understood as "
+                f"`{r['intent']}`; proposed {r['action']} {r['team'] if isinstance(r['team'], str) else ''}. "
+                f"Tools: {r['tools'] or 'none'}. "
+                f"Guardrails: {r['notes'] or 'none'}."
+                + (f" Fallback: {r['fallback_reason']}." if r["fallback"] else "")
+            )
     return "\n".join(out) + "\n"
 
 

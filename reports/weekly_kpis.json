@@ -1,0 +1,41 @@
+[
+ {
+  "ticket_week": "2026-11-09T00:00:00.000",
+  "mode": "rules",
+  "tickets": 100,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1667,
+  "latency_median_s": 0.002,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.0
+ },
+ {
+  "ticket_week": "2026-11-16T00:00:00.000",
+  "mode": "rules",
+  "tickets": 96,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1139,
+  "latency_median_s": 0.002,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.0
+ },
+ {
+  "ticket_week": "2026-11-02T00:00:00.000",
+  "mode": "rules",
+  "tickets": 104,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1765,
+  "latency_median_s": 0.002,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.0
+ }
+]

@@ -1,0 +1,21 @@
+{
+ "seed": 42,
+ "n_customers": 3000,
+ "n_tickets": 1200,
+ "weeks": 12,
+ "dev_weeks": 9,
+ "test_weeks": 3,
+ "target_precision": 0.95,
+ "max_tool_calls": 5,
+ "max_model_calls_per_ticket": 2,
+ "timeout_s": 10,
+ "dev_sample_for_agent": 100,
+ "smoke_tickets": 30,
+ "eur_per_agent_hour": 35,
+ "help_articles": 25,
+ "readme_read_seconds": 60,
+ "cost_basis_tickets": 1000,
+ "model_id": "gemini-2.5-flash-lite",
+ "local_model_id": "qwen2.5:3b",
+ "price_checked_on": "2026-12-11"
+}
