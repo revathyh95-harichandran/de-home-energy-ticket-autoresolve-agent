@@ -1,0 +1,34 @@
+# Lint, security scan, tests, dbt and a 30-ticket smoke eval on every push. No API key is used.
+# The smoke eval runs once recorded model answers are committed in tests/fixtures/llm.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Lint
+        run: make lint
+      - name: README numbers match the committed reports
+        run: python scripts/check_readme_numbers.py
+      - name: Synthetic data
+        run: make data
+      - name: Tests
+        run: make test
+      - name: Rules eval (writes the per-ticket rows dbt reads)
+        run: python -m eval.run_eval --modes rules
+      - name: dbt build
+        run: make dbt
+      - name: Smoke eval with recorded model answers
+        if: hashFiles('tests/fixtures/llm/*.json') != ''
+        run: make smoke
