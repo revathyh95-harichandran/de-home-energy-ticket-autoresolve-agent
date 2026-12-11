@@ -2,6 +2,8 @@
 
 ![Agent console](docs/screenshots/agent_console.png)
 
+![Impact page with the precision vs coverage slider](docs/screenshots/impact.png)
+
 ![Before and after: one ticket by hand vs through the pipeline](reports/before_after.png)
 
 Reads home-energy support tickets, checks the customer's installation, device and billing data through
@@ -19,7 +21,7 @@ case straight to a person.
 > ticket and choose read-only lookups, proposes an action, and lets plain-code guardrails have the last word.
 >
 > **Results on {{eval.test_tickets|int}} held-out tickets ({{main_name}}):**
-> {{block:headline}}
+{{block:headline}}
 
 ## Before and after
 

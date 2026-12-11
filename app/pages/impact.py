@@ -54,11 +54,16 @@ st.write(
     f"At threshold {point['threshold']:.2f}: precision **{precision}**, auto-resolves "
     f"**{point['coverage']:.0%}** of test tickets. Threshold picked on dev: {report['modes'][mode]['threshold']}."
 )
-fig, ax = plt.subplots(figsize=(6, 3))
-ax.plot(curve["coverage"], curve["precision"], marker="o", markersize=3)
-ax.scatter([point["coverage"]], [point["precision"]], s=80, zorder=3)
-ax.set_xlabel("coverage (share auto-resolved)")
-ax.set_ylabel("precision")
+# Both axes run from 0 to 100% so modes can be compared by eye; the dashed line is the precision target.
+fig, ax = plt.subplots(figsize=(8, 3.2))
+ax.plot(curve["coverage"] * 100, curve["precision"] * 100, color="#257de0", linewidth=2)
+ax.scatter([point["coverage"] * 100], [point["precision"] * 100], s=60, color="#257de0", zorder=3)
+target = load_config()["agent"]["target_precision"] * 100
+ax.axhline(target, color="#7a7a7a", linestyle="--", linewidth=1)
+ax.text(1, target + 1.5, f"target {target:.0f}%", fontsize=8, color="#4a4a4a")
+ax.set(xlim=(0, 100), ylim=(0, 105), xlabel="auto-resolved share of test tickets (%)", ylabel="precision (%)")
+ax.tick_params(labelsize=8)
+ax.spines[["top", "right"]].set_visible(False)
 st.pyplot(fig)
 
 st.subheader("Which use case to automate first?")

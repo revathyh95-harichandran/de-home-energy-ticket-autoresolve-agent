@@ -34,9 +34,19 @@ def compare(a_name: str, a, b_name: str, b) -> str:
     return f"{winner[0]} beats {loser[0]} ({pct(winner[1])} vs {pct(loser[1])})"
 
 
+def rival(s: dict, mode: str) -> str | None:
+    """The mode to compare with: rules for a model mode, the text-only baseline for rules."""
+    if mode != "rules":
+        return "rules"
+    return "tfidf_logreg" if "tfidf_logreg" in s["modes"] else None
+
+
 def versus_rules(s: dict, mode: str, group: str) -> str:
-    """Compare one mode with rules on one ticket group, in words."""
-    return compare(NAMES[mode], group_acc(s, mode, group), "rules", group_acc(s, "rules", group))
+    """Compare one mode with its rival on one ticket group, in words."""
+    other = rival(s, mode)
+    if other is None:
+        return f"{NAMES[mode]} gets {pct(group_acc(s, mode, group))} right"
+    return compare(NAMES[mode], group_acc(s, mode, group), NAMES[other], group_acc(s, other, group))
 
 
 def headline(s: dict) -> str:
@@ -53,7 +63,7 @@ def headline(s: dict) -> str:
             "precision target on dev tickets, so everything is routed or escalated."
         )
     lookup = f"On tickets that need a lookup, {versus_rules(s, main_mode(s), 'needs_lookup')} on right action and team"
-    if "tfidf_logreg" in s["modes"]:
+    if "tfidf_logreg" in s["modes"] and rival(s, main_mode(s)) != "tfidf_logreg":
         lookup += f"; text-only ML reaches {pct(group_acc(s, 'tfidf_logreg', 'needs_lookup'))}"
     return "\n".join(
         [
@@ -88,14 +98,17 @@ def evaluation_text(s: dict) -> str:
     """Where each mode is strong or weak, including where rules win."""
     main, out = main_mode(s), []
     m, r = s["modes"][main], s["modes"]["rules"]
-    for key, label in (
-        ("auto_resolve_coverage", "auto-resolve coverage"),
-        ("route_macro_f1", "routing macro-F1"),
-        ("escalation_recall", "escalation recall"),
-    ):
-        out.append(f"- {label.capitalize()}: {compare(NAMES[main], m[key], 'rules', r[key])}.")
+    other = rival(s, main)
+    if other is not None:
+        o = s["modes"][other]
+        for key, label in (
+            ("auto_resolve_coverage", "auto-resolve coverage"),
+            ("route_macro_f1", "routing macro-F1"),
+            ("escalation_recall", "escalation recall"),
+        ):
+            out.append(f"- {label[0].upper() + label[1:]}: {compare(NAMES[main], m[key], NAMES[other], o[key])}.")
     out.append(
-        f"- Grounding: {pct(m['grounding_error_rate'])} of {NAMES[main]}'s reply drafts contained a number or date "
+        f"- Grounding: {pct(m['grounding_error_rate'])} of the reply drafts from {NAMES[main]} had a number or date "
         "not found in the lookups; the grounding guardrail turned those into routed drafts instead of replies."
     )
     out.append(f"- Fallback: {pct(m['fallback_rate'])} of tickets fell back to rules (timeout, error or invalid JSON).")

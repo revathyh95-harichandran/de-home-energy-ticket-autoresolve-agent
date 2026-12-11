@@ -30,8 +30,10 @@ def target(labels: pd.DataFrame) -> pd.Series:
 def train(dev: list[dict], labels: pd.DataFrame):
     """Fit TF-IDF (words and character pieces) + logistic regression on the dev tickets."""
     y = target(labels.set_index("ticket_id").loc[[t["ticket_id"] for t in dev]])
-    model = make_pipeline(TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True),
-                          LogisticRegression(max_iter=2000, C=5.0))
+    model = make_pipeline(
+        TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), min_df=2, sublinear_tf=True),
+        LogisticRegression(max_iter=2000, C=5.0),
+    )
     model.fit(masked_texts(dev), y)
     return model
 
@@ -43,12 +45,26 @@ def predict_rows(model, test: list[dict], labels: pd.DataFrame) -> pd.DataFrame:
     predicted = model.predict(texts)
     confidence = model.predict_proba(texts).max(axis=1)
     per_ticket = (time.perf_counter() - started) / len(test)
-    rows = pd.DataFrame({"ticket_id": [t["ticket_id"] for t in test],
-                         "action": [p.split("|")[0] for p in predicted],
-                         "team": [p.split("|")[1] or None for p in predicted],
-                         "reply": "", "reply_draft": "", "intent": "", "confidence": confidence,
-                         "grounding_errors": 0, "notes": "", "latency_s": per_ticket, "model_calls": 0,
-                         "tokens_in": 0, "tokens_out": 0, "fallback": False, "fallback_reason": "", "tools": ""})
+    rows = pd.DataFrame(
+        {
+            "ticket_id": [t["ticket_id"] for t in test],
+            "action": [p.split("|")[0] for p in predicted],
+            "team": [p.split("|")[1] or None for p in predicted],
+            "reply": "",
+            "reply_draft": "",
+            "intent": "",
+            "confidence": confidence,
+            "grounding_errors": 0,
+            "notes": "",
+            "latency_s": per_ticket,
+            "model_calls": 0,
+            "tokens_in": 0,
+            "tokens_out": 0,
+            "fallback": False,
+            "fallback_reason": "",
+            "tools": "",
+        }
+    )
     return add_correct_flags(rows.merge(labels, on="ticket_id"))
 
 
@@ -57,9 +73,16 @@ def evaluate_tfidf(labels: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
     dev = load_tickets("dev")
     model = train(dev, labels)
     rows = predict_rows(model, load_tickets("test"), labels)
-    result = {**core_kpis(rows), **run_kpis(rows, 0, 0), "confusion": confusion(rows), "by_group": by_group(rows),
-              "by_intent": by_intent(rows), "threshold": None, "dev_tickets_used": len(dev),
-              "note": "predicts action and team only; it writes no reply, so auto-replies cannot contain the facts"}
+    result = {
+        **core_kpis(rows),
+        **run_kpis(rows, 0, 0),
+        "confusion": confusion(rows),
+        "by_group": by_group(rows),
+        "by_intent": by_intent(rows),
+        "threshold": None,
+        "dev_tickets_used": len(dev),
+        "note": "predicts action and team only; it writes no reply, so auto-replies cannot contain the facts",
+    }
     result["auto_resolve_precision"] = None  # no reply text, so precision with facts is not defined
     result["grounding_error_rate"] = None
     result["curve_test"] = []

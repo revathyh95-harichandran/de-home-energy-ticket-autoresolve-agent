@@ -31,8 +31,8 @@ def main_mode() -> str:
     return next(m for m in ("agent", "agent_local", "rules") if m in modes)
 
 
-def pick_ticket(mode: str) -> tuple[dict, dict]:
-    """First test ticket about an empty battery with personal data that the mode auto-resolved correctly."""
+def candidates(mode: str):
+    """Yield (ticket, state) for test tickets about an empty battery, by email, with personal data."""
     labels = load_labels().set_index("ticket_id")
     graph = make_graph(mode, save=False, offline=True)
     for ticket in load_tickets("test"):
@@ -42,11 +42,21 @@ def pick_ticket(mode: str) -> tuple[dict, dict]:
         if ticket["channel"] != "email" or "@" not in ticket["body"]:
             continue
         state = graph.run(ticket)
-        if state["final"]["action"] == "AUTO_RESOLVE" and facts_present(
-            state["final"]["reply"], json.loads(label["key_facts"])
-        ):
+        if facts_present(state["final"]["reply"] or "", json.loads(label["key_facts"])):
+            yield ticket, state
+
+
+def pick_ticket(mode: str) -> tuple[dict, dict]:
+    """Prefer a ticket the mode auto-resolved; else one it proposed to auto-resolve but the guardrails held back."""
+    held_back = None
+    for ticket, state in candidates(mode):
+        if state["final"]["action"] == "AUTO_RESOLVE":
             return ticket, state
-    raise SystemExit("no suitable ticket found")
+        if held_back is None and state["decision"]["action"] == "AUTO_RESOLVE":
+            held_back = (ticket, state)
+    if held_back is None:
+        raise SystemExit("no suitable ticket found")
+    return held_back
 
 
 def steps(ticket: dict, state: dict, mode: str) -> dict:
@@ -113,6 +123,7 @@ def draw(example: dict) -> None:
             ("Facts found (read-only lookups)", facts),
             ("Grounded reply", example["reply"]),
             ("Action and time", f"{example['final_action']} in {example['latency_s']} s"),
+            ("Guardrail notes", "; ".join(example["guardrail_notes"]) or "none"),
         ],
         "#257de0",
     )
