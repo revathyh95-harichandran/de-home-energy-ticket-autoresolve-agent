@@ -54,7 +54,7 @@ agent:
   max_tool_calls: 5
   target_precision: 0.95       # the threshold is the lowest one that reaches this on the dev set
   default_threshold: 0.8       # used only until eval has picked one
-  dev_sample_for_agent: 100    # dev tickets used to pick the agent threshold (free-tier quota)
+  dev_sample_for_agent: 100    # seeded random dev tickets used to pick a model threshold (free-tier quota); 0 = all
   smoke_tickets: 30
 
 intents:

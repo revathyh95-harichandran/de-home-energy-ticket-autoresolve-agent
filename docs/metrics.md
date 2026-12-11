@@ -10,6 +10,7 @@ on the held-out test tickets. A ticket "must reach a person" when its true actio
 | fully_correct_rate | decision right and, for auto-replies, all key facts in the reply / all tickets | Everything right. |
 | auto_resolve_coverage | auto-resolved tickets / all tickets | How much work disappears. |
 | auto_resolve_precision | auto-resolved tickets whose action AND facts were correct / auto-resolved tickets | When it answers alone, how often is the answer right? |
+| auto_decision_precision | auto-resolved tickets whose true action was AUTO_RESOLVE / auto-resolved tickets (reply not checked) | Was answering it automatically the right call at all? The text-only baseline writes no reply, so only this one is defined for it. |
 | route_macro_f1 | F1 per target team, averaged with equal weight (tickets not routed count as "none") | Routing quality where small teams count as much as big ones. |
 | misroute_rate | routed tickets with the wrong team or that should not be routed / routed tickets | How often a team gets a ticket that is not theirs. |
 | escalation_recall | tickets that must reach a person and were escalated / tickets that must reach a person | Target 100 %. |

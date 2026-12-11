@@ -45,6 +45,8 @@ def core_kpis(rows: pd.DataFrame) -> dict:
         "fully_correct_rate": safe_ratio(rows["fully_ok"].sum(), len(rows)),
         "auto_resolve_coverage": safe_ratio(auto.sum(), len(rows)),
         "auto_resolve_precision": safe_ratio((auto & rows["action_ok"] & rows["facts_ok"]).sum(), auto.sum()),
+        # Same share without looking at the reply: was "answer it automatically" the right call?
+        "auto_decision_precision": safe_ratio((auto & rows["action_ok"]).sum(), auto.sum()),
         "auto_resolved": int(auto.sum()),
         "route_macro_f1": round(float(f1_score(y_true, y_pred, labels=TEAMS, average="macro", zero_division=0)), 4),
         "misroute_rate": safe_ratio((routed & ~rows["decision_ok"]).sum(), routed.sum()),

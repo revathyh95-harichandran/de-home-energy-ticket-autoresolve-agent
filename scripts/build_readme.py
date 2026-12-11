@@ -38,11 +38,11 @@ def write_facts() -> dict:
         "weeks": data["weeks"],
         "dev_weeks": data["dev_weeks"],
         "test_weeks": data["weeks"] - data["dev_weeks"],
+        "dev_tickets": profile["tickets_dev"],
         "target_precision": agent["target_precision"],
         "max_tool_calls": agent["max_tool_calls"],
         "max_model_calls_per_ticket": 2,
         "timeout_s": cfg["model"]["timeout_s"],
-        "dev_sample_for_agent": agent["dev_sample_for_agent"],
         "smoke_tickets": agent["smoke_tickets"],
         "eur_per_agent_hour": assumptions["eur_per_agent_hour"],
         "help_articles": profile["rows"]["help_center"] // 2,
@@ -107,7 +107,8 @@ def results_table(sources: dict) -> str:
     rows = [
         ("Right action and team", "decision_accuracy", "pct"),
         ("Auto-resolved (coverage)", "auto_resolve_coverage", "pct"),
-        ("Precision of auto-replies", "auto_resolve_precision", "pct"),
+        ("Full precision (decision + grounded reply)", "auto_resolve_precision", "pct"),
+        ("Decision-only precision (reply not checked)", "auto_decision_precision", "pct"),
         ("Routing macro-F1", "route_macro_f1", "num"),
         ("Misroute rate", "misroute_rate", "pct"),
         ("Escalation recall", "escalation_recall", "pct"),
@@ -172,6 +173,7 @@ def render(template: str, sources: dict) -> str:
         "stats_where",
         "business_where",
         "next_steps",
+        "threshold_limits",
     ):
         blocks[name] = getattr(readme_blocks, name)
 

@@ -49,27 +49,47 @@ def versus_rules(s: dict, mode: str, group: str) -> str:
     return compare(NAMES[mode], group_acc(s, mode, group), NAMES[other], group_acc(s, other, group))
 
 
+def subject(mode: str) -> str:
+    """Name of a mode at the start of a sentence."""
+    name = "rules mode" if mode == "rules" else NAMES[mode]
+    return name[0].upper() + name[1:]
+
+
 def headline(s: dict) -> str:
-    """Three headline results for the 60-second box."""
-    m = s["modes"][main_mode(s)]
+    """Headline for the 60-second box: auto-resolve at the chosen threshold, then every mode by ticket type."""
+    main = main_mode(s)
+    m = s["modes"][main]
+    used, total = m.get("dev_tickets_used"), s["facts"]["dev_tickets"]
+    sample = f"picked on all {total} dev tickets"
+    if used and used < total:
+        sample = f"picked on a fixed random {used} of the {total} dev tickets"
     if m["auto_resolve_coverage"]:
         auto = (
-            f"Auto-resolves {pct(m['auto_resolve_coverage'])} of tickets at {pct(m['auto_resolve_precision'])} "
-            f"precision (threshold {m['threshold']} picked on dev tickets)."
+            f"{subject(main)} auto-resolves {pct(m['auto_resolve_coverage'])} of tickets "
+            f"at {pct(m['auto_resolve_precision'])} full precision (decision + grounded reply), "
+            f"threshold {m['threshold']} {sample}."
         )
     else:
         auto = (
-            f"Auto-resolves nothing: no confidence threshold reached the {pct(s['eval']['target_precision'])} "
-            "precision target on dev tickets, so everything is routed or escalated."
+            f"{subject(main)} auto-resolves nothing: no confidence threshold reached the "
+            f"{pct(s['eval']['target_precision'])} full-precision target ({sample}), "
+            "so everything is routed or escalated."
         )
-    lookup = f"On tickets that need a lookup, {versus_rules(s, main_mode(s), 'needs_lookup')} on right action and team"
-    if "tfidf_logreg" in s["modes"] and rival(s, main_mode(s)) != "tfidf_logreg":
-        lookup += f"; text-only ML reaches {pct(group_acc(s, 'tfidf_logreg', 'needs_lookup'))}"
+    order = [mode for mode in ("agent", "agent_local", "tfidf_logreg", "rules") if mode in s["modes"]]
+    table = ["> | Right action and team | Needs a lookup | Text is enough |", "> |---|---|---|"]
+    for mode in order:
+        table.append(
+            f"> | {NAMES[mode].removeprefix('the ')} | {pct(group_acc(s, mode, 'needs_lookup'))} | "
+            f"{pct(group_acc(s, mode, 'text_is_enough'))} |"
+        )
     return "\n".join(
         [
             f"> 1. {auto}",
             f"> 2. Escalation recall {pct(m['escalation_recall'])}, {m['unsafe_auto_replies']} unsafe auto-replies.",
-            f"> 3. {lookup}.",
+            "> 3. Right action and team on the same tickets, split by whether the answer needs account data:",
+            ">",
+            *table,
+            ">",
             f"> Cost: {m['cost_usd_per_1000_tickets']:.2f} USD per 1,000 tickets at list price; median "
             f"{m['latency_median_s']:.2f} s per ticket.",
         ]
@@ -127,6 +147,22 @@ def evaluation_text(s: dict) -> str:
                     f"{pct(ci[key]['low'])} to {pct(ci[key]['high'])} ({s['eval_ci']['resamples']:,} resamples)."
                 )
     return "\n".join(out)
+
+
+def threshold_limits(s: dict) -> str:
+    """One bullet per model mode whose threshold was picked on fewer than all dev tickets."""
+    reasons = {
+        "agent": "to stay within the free daily model quota",
+        "agent_local": "the local model is slow on a laptop",
+    }
+    total = s["facts"]["dev_tickets"]
+    lines = [
+        f"- The {NAMES[m].removeprefix('the ')} threshold was picked on a fixed random {k['dev_tickets_used']} of the "
+        f"{total} dev tickets ({reasons[m]}), not all of them, so the threshold is less certain."
+        for m, k in s["modes"].items()
+        if m in reasons and k.get("dev_tickets_used", total) < total
+    ]
+    return "\n".join(lines)
 
 
 def masking_left(s: dict) -> str:

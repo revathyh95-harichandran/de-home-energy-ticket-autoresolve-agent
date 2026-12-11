@@ -3,6 +3,7 @@
 import pandas as pd
 
 from resolver.config import load_config, repo_path
+from resolver.tickets import load_tickets
 
 MODE_ORDER = ["rules", "tfidf_logreg", "agent_local", "agent"]
 HEADLINE = [
@@ -10,6 +11,7 @@ HEADLINE = [
     "decision_accuracy",
     "auto_resolve_coverage",
     "auto_resolve_precision",
+    "auto_decision_precision",
     "route_macro_f1",
     "misroute_rate",
     "escalation_recall",
@@ -37,6 +39,23 @@ def table(rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+SAMPLE_REASON = {
+    "agent": "to stay within the free daily model quota",
+    "agent_local": "because the local model answers slowly on a laptop",
+}
+
+
+def threshold_note(mode: str, kpis: dict) -> str:
+    """Say how many dev tickets picked this mode's threshold, and why if it was not all of them."""
+    used, total = kpis.get("dev_tickets_used"), len(load_tickets("dev"))
+    if used is None or used >= total:
+        return f"- {mode}: threshold {kpis['threshold']} picked on all {total} dev tickets."
+    return (
+        f"- {mode}: threshold {kpis['threshold']} picked on a fixed random sample of {used} of the {total} dev "
+        f"tickets (seed {load_config()['seed']}), {SAMPLE_REASON.get(mode, 'to save model calls')}."
+    )
+
+
 def eval_markdown(report: dict) -> str:
     """Turn eval.json into readable tables: headline KPIs, the lookup split, confusion tables."""
     modes = [m for m in MODE_ORDER if m in report["modes"]]
@@ -45,14 +64,28 @@ def eval_markdown(report: dict) -> str:
         f"# Evaluation on {report['test_tickets']} held-out test tickets",
         f"Evaluated on {report['evaluated_on']}. Thresholds picked on dev tickets only "
         f"(target precision {report['target_precision']}).",
+        *[threshold_note(m, report["modes"][m]) for m in modes if report["modes"][m].get("threshold") is not None],
         f"Cost estimate uses the list price of the hosted model from {cfg['price_source']} "
         f"(checked {cfg['price_checked_on']}); the free tier itself cost nothing.",
         "",
         "## Headline KPIs",
+        "auto_resolve_precision = full precision (decision + grounded reply: right action and every key fact in the "
+        "reply); auto_decision_precision = decision-only precision (right action, reply not checked).",
+        "",
     ]
     out.append(table([["KPI", *modes]] + [[k, *[fmt(report["modes"][m].get(k)) for m in modes]] for k in HEADLINE]))
     out += ["", "## Needs a lookup vs text is enough"]
-    rows = [["mode", "group", "tickets", "decision_accuracy", "auto_resolve_coverage", "auto_resolve_precision"]]
+    rows = [
+        [
+            "mode",
+            "group",
+            "tickets",
+            "decision_accuracy",
+            "auto_resolve_coverage",
+            "auto_resolve_precision",
+            "auto_decision_precision",
+        ]
+    ]
     for m in modes:
         for group, k in report["modes"][m]["by_group"].items():
             rows.append(
@@ -63,6 +96,7 @@ def eval_markdown(report: dict) -> str:
                     fmt(k["decision_accuracy"]),
                     fmt(k["auto_resolve_coverage"]),
                     fmt(k["auto_resolve_precision"]),
+                    fmt(k.get("auto_decision_precision")),
                 ]
             )
     out.append(table(rows))

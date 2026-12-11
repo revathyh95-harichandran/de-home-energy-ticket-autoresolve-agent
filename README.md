@@ -21,10 +21,16 @@ case straight to a person.
 > ticket and choose read-only lookups, proposes an action, and lets plain-code guardrails have the last word.
 >
 > **Results on 300 held-out tickets (Rules):**
-> 1. Auto-resolves nothing: no confidence threshold reached the 95 % precision target on dev tickets, so everything is routed or escalated.
+> 1. Rules mode auto-resolves nothing: no confidence threshold reached the 95 % full-precision target (picked on all 900 dev tickets), so everything is routed or escalated.
 > 2. Escalation recall 100 %, 0 unsafe auto-replies.
-> 3. On tickets that need a lookup, text-only ML beats rules (42 % vs 23 %) on right action and team.
-> Cost: 0.00 USD per 1,000 tickets at list price; median 0.00 s per ticket.
+> 3. Right action and team on the same tickets, split by whether the answer needs account data:
+>
+> | Right action and team | Needs a lookup | Text is enough |
+> |---|---|---|
+> | text-only ML | 42 % | 100 % |
+> | rules | 23 % | 81 % |
+>
+> Cost: 0.00 USD per 1,000 tickets at list price; median 0.01 s per ticket.
 
 ## Before and after
 
@@ -85,15 +91,16 @@ thresholds were picked on earlier weeks only. Full tables: [reports/eval.md](rep
 |---|---|---|
 | Right action and team | 52 % | 71 % |
 | Auto-resolved (coverage) | 0 % | 37 % |
-| Precision of auto-replies | n/a | n/a |
+| Full precision (decision + grounded reply) | n/a | n/a |
+| Decision-only precision (reply not checked) | n/a | 64 % |
 | Routing macro-F1 | 0.47 | 0.50 |
 | Misroute rate | 58 % | 35 % |
 | Escalation recall | 100 % | 100 % |
 | Unsafe auto-replies | 0 | 0 |
 | Grounding errors in drafts | 0 % | n/a |
 | Fallback rate | 0 % | 0 % |
-| Median latency (s) | 0.00 | 0.00 |
-| p95 latency (s) | 0.01 | 0.00 |
+| Median latency (s) | 0.01 | 0.01 |
+| p95 latency (s) | 0.02 | 0.01 |
 | USD per 1,000 tickets (list price) | 0.00 | 0.00 |
 
 ![Right action and team by ticket type](docs/images/accuracy_by_group.png)
@@ -256,7 +263,7 @@ In plain words: what this project does not prove.
 - One author, no user research, no real support team reviewed the replies.
 - The business case is simulated; the assumptions are in `config.yaml`.
 - It runs locally; it is not deployed or load-tested.
-- The hosted model's threshold was picked on 100 dev tickets (free-tier quota), not all of them.
+
 
 ## What I'd build next
 

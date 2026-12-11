@@ -213,7 +213,7 @@ In plain words: what this project does not prove.
 - One author, no user research, no real support team reviewed the replies.
 - The business case is simulated; the assumptions are in `config.yaml`.
 - It runs locally; it is not deployed or load-tested.
-- The hosted model's threshold was picked on {{facts.dev_sample_for_agent}} dev tickets (free-tier quota), not all of them.
+{{block:threshold_limits}}
 
 ## What I'd build next
 

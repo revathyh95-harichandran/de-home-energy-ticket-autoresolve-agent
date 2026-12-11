@@ -83,7 +83,10 @@ def evaluate_tfidf(labels: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
         "dev_tickets_used": len(dev),
         "note": "predicts action and team only; it writes no reply, so auto-replies cannot contain the facts",
     }
-    result["auto_resolve_precision"] = None  # no reply text, so precision with facts is not defined
+    # No reply text, so precision with facts is not defined, overall or per group.
+    result["auto_resolve_precision"] = None
+    for group in result["by_group"].values():
+        group["auto_resolve_precision"] = None
     result["grounding_error_rate"] = None
     result["curve_test"] = []
     result["curve_dev"] = []

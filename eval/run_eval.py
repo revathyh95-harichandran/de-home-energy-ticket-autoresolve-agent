@@ -78,20 +78,19 @@ def with_raw_flags(rows: pd.DataFrame) -> pd.DataFrame:
     return rows
 
 
-def dev_tickets(mode: str) -> list[dict]:
-    """All dev tickets for rules; a fixed random sample for model modes (free-tier quota)."""
+def dev_tickets(mode: str, size: int) -> list[dict]:
+    """All dev tickets, or for model modes a fixed random sample of `size` (0 = all) to save free-tier quota."""
     tickets = load_tickets("dev")
-    if mode == "rules":
+    if mode == "rules" or not size or size >= len(tickets):
         return tickets
-    size = load_config()["agent"]["dev_sample_for_agent"]
     return random.Random(load_config()["seed"]).sample(tickets, size)  # nosec B311 - sampling, not security
 
 
-def evaluate_mode(mode: str, labels: pd.DataFrame) -> tuple[dict, pd.DataFrame]:
+def evaluate_mode(mode: str, labels: pd.DataFrame, dev_size: int) -> tuple[dict, pd.DataFrame]:
     """Pick the threshold on dev, then measure everything on the test set."""
     cfg = load_config()
     print(f"[{mode}] dev run to pick the threshold", flush=True)
-    dev = with_raw_flags(evaluate(make_graph(mode, 0.0, save=False), dev_tickets(mode), labels))
+    dev = with_raw_flags(evaluate(make_graph(mode, 0.0, save=False), dev_tickets(mode, dev_size), labels))
     curve_dev = precision_coverage_curve(dev, THRESHOLDS)
     threshold = pick_threshold(curve_dev, cfg["agent"]["target_precision"])
     print(f"[{mode}] threshold {threshold}; test run", flush=True)
@@ -167,7 +166,11 @@ def main() -> int:
     parser.add_argument("--modes", nargs="+", default=["rules"])
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--record-fixtures", action="store_true")
+    parser.add_argument(
+        "--dev-sample", type=int, default=None, help="dev tickets for picking a model threshold (0 = all)"
+    )
     args = parser.parse_args()
+    dev_size = load_config()["agent"]["dev_sample_for_agent"] if args.dev_sample is None else args.dev_sample
     if args.smoke:
         return smoke()
     if args.record_fixtures:
@@ -181,7 +184,7 @@ def main() -> int:
             if mode == "tfidf_logreg":
                 results[mode], test_rows[mode] = evaluate_tfidf(labels)
             else:
-                results[mode], test_rows[mode] = evaluate_mode(mode, labels)
+                results[mode], test_rows[mode] = evaluate_mode(mode, labels, dev_size)
         except QuotaExhausted as exc:
             print(f"[{mode}] stopped: {exc}. Answers so far are cached; run the same command later to resume.")
             return 2
