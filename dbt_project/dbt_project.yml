@@ -1,0 +1,24 @@
+name: home_energy_support
+version: "1.0.0"
+profile: home_energy
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+# Defaults only; scripts/run_dbt.py passes the real values from config.yaml with --vars.
+vars:
+  eur_per_agent_hour: 35
+  lookup_minutes_saved_on_route: 4
+  handling_minutes: {}
+  prices: {}
+  eval_results_glob: "../reports/raw/*_test.parquet"
+
+models:
+  home_energy_support:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
+
+flags:
+  send_anonymous_usage_stats: false

@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_tickets
+    columns:
+      - name: ticket_id
+        tests: [unique, not_null]
+      - name: true_action
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["AUTO_RESOLVE", "ROUTE", "ESCALATE"]
+  - name: stg_proposals
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ["ticket_id", "mode"]
+    columns:
+      - name: ticket_id
+        tests: [not_null]
+      - name: mode
+        tests: [not_null]

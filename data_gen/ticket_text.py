@@ -5,6 +5,7 @@ import pandas as pd
 
 from data_gen.templates_de import ANGRY_DE, DE, SECOND_Q_DE, WHEN_DE
 from data_gen.templates_en import ANGRY_EN, EN, SECOND_Q_EN, WHEN_EN
+from data_gen.templates_extra import EXTRA_DE, EXTRA_EN
 
 
 def choose(rng: np.random.Generator, items: list):
@@ -34,6 +35,9 @@ def make_iban(rng: np.random.Generator) -> str:
 def pick_template(intent: str, lang: str, rng: np.random.Generator) -> tuple[str, str, str | None]:
     """Pick subject and body for the intent; topic-based intents also return the topic."""
     templates = (DE if lang == "de" else EN)[intent]
+    extra = (EXTRA_DE if lang == "de" else EXTRA_EN).get(intent, [])
+    if extra and rng.random() < 0.5:
+        templates = extra  # half of these tickets use the more varied, less keyword-like wording
     if isinstance(templates, dict):
         topic = choose(rng, sorted(templates))
         subject, body = choose(rng, templates[topic])

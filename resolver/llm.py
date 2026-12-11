@@ -31,6 +31,7 @@ class LLMClient:
         self.offline = offline or not self.api_key
         self.last_call = 0.0
         self.live_calls = 0
+        self.used_files: list[Path] = []  # cache files read or written, so they can become test fixtures
         self.client = None
         if not self.offline:
             self.client = openai.OpenAI(base_url=settings["base_url"], api_key=self.api_key,
@@ -45,6 +46,7 @@ class LLMClient:
     def chat_json(self, messages: list[dict]) -> tuple[dict, dict]:
         """Return (parsed JSON answer, call info). Raises LLMError when there is no usable answer."""
         path = self.cache_dir / f"{self.cache_key(messages)}.json"
+        self.used_files.append(path)
         if path.exists():
             record = json.loads(path.read_text(encoding="utf-8"))
             record["cached"] = True

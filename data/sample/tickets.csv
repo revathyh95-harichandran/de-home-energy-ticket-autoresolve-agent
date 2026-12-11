@@ -1,98 +1,132 @@
 ticket_id,created_at,customer_id,channel,subject,body,split
-T00001,2026-08-31 07:13:00,C00175,email,Add a battery,"Hello,
-Can I add a battery to my existing solar system? Please send me an offer.
-
-Best regards
-Willi Hettner
-Customer no. KD-887574",dev
-T00002,2026-08-31 09:03:00,C00452,form,Batterie leer,"Hallo,
-die App zeigt jeden Morgen Batterie 0%, stimmt mit dem Speicher was nicht?
+T00001,2026-08-31 08:43:00,C02801,email,Nichts gespeichert,"Hallo,
+Es wird gar nichts gespeichert, die Anzeige steht immer auf leer. Und noch was: Kann ich später eine Wallbox dazu bekommen?
 
 Viele Grüße
-Daniele Weitzel
-0352 1862094
-daniele.weitzel39@example.org",dev
-T00003,2026-08-31 11:19:00,C01896,email,Tarifwechsel,"Hallo,
+Sandro Wende
+sandro.wende28@example.org
+Kundennummer KD-283162",dev
+T00002,2026-08-31 08:51:00,C01559,email,Any update?,"Hello,
+Any update on our solar order? We have been waiting since last week and nobody has called.
+
+Best regards
+Georgina Clarke
++49 171 50447833
+georgina.clarke1@example.org
+Försterstraße 77, 14467 Potsdam",dev
+T00003,2026-08-31 10:43:00,C00074,email,Consumer protection,"Hello,
+I am going to the consumer protection agency about how you treat customers.
+
+Best regards
+Geraldine Rees
+0369 7360579
+geraldine.rees13@example.org
+Pohlweg 74-82, 99049 Zossen",dev
+T00004,2026-08-31 11:19:00,C00891,email,Tarifwechsel,"Hallo,
 Ich möchte vom Festpreis in den dynamischen Tarif wechseln.
 
 Viele Grüße
-Sören Henschel
-042 7411622",dev
-T00004,2026-08-31 14:36:00,C02716,chat,Speicher nachrüsten,Kann ich zu meiner Anlage einen Speicher nachrüsten? Bitte schicken Sie ein Angebot.,dev
-T00005,2026-08-31 15:06:00,C01692,chat,installation date??,When are your guys coming to put the panels on my roof? nobody told me anything for a few days (Malcolm Kerr),dev
-T00006,2026-08-31 16:13:00,C00056,email,Vertrag kündigen,"Hallo,
-Bitte bestätigen Sie die Kündigung meines Vertrags zum nächsten Monat.
+Michael Loos
+0296 4353327",dev
+T00005,2026-08-31 11:19:00,C02415,email,Speicher nachrüsten,"Hallo,
+Kann ich zu meiner Anlage eienn Speicher nachrüsten? Bitte schicken Sie ein Angebot.
 
 Viele Grüße
-Vittorio Thies
-0163 7824984",dev
-T00007,2026-08-31 16:30:00,C02221,email,Umzug,"Hallo,
-Wir ziehen seit Montag um. Was passiert mit mienem Vertrag und der Anlage?
-
-Viele Grüße
-Bernward Kensy
-+49 171 82825563
-bernward.kensy37@example.org
-Isidor-Schäfer-Ring 8/5, 90522 Hannoversch Münden",dev
-T00008,2026-08-31 17:02:00,C00346,email,When is my installation?,"Hello,
-Hi, I signed months ago and still have no date. When will you install my system?
+Joachim Stolze",dev
+T00006,2026-08-31 11:22:00,C00461,form,Cannot log in,"Hello,
+I can't log in to the app anymore, password not accepted.
 
 Best regards
-Owen Davison
-owen.davison93@example.org",dev
-T00009,2026-08-31 18:51:00,C02450,form,Wann ist meine Installation?,"Hallo,
-Hallo, ich habe vor Monaten unterschrieben und noch keinen Termin. Wann wird installiert?
+Melanie Fraser
+Elfie-Holzapfel-Ring 6-2, 13021 Berlin",dev
+T00007,2026-08-31 11:43:00,C00976,email,Installationstermin,"Hallo,
+Wann kommen Ihre Monteure für die PV-Anlage? Ich habe seit etwa zwei Wochen nichts mehr gehört.
 
 Viele Grüße
-Hans-Ludwig Hövel
-Kundennummer KD-565024",dev
-T00010,2026-08-31 19:08:00,C02155,email,Kündigung,"Hallo,
-Hiermit kündige ich meinen Vertrag. Ihr Service ist eine Katastrophe.
+David Vogt
+david.vogt93@example.org
+Höfigstraße 5158, 13482 Berlin
+Kundennummer KD-124351",dev
+T00008,2026-08-31 12:48:00,C01577,email,Schnee,"Hallo,
+Was mache ich, wenn Schnee auf den Modulen liegt?
 
 Viele Grüße
-Edit Radisch
-Kundennummer KD-822105",dev
-T00011,2026-08-31 21:12:00,C02824,form,Ablesung,"Hallo,
-zählerstand von zähler 1ESY8218966 ist 44858. bitte eintragen
-
-Viele Grüße
-Andrei Bloch
-0261 6509839
-Adolphallee 87, 16515 Oranienburg
-Kundennummer KD-303214",dev
-T00012,2026-09-01 09:37:00,C00811,email,Vertrag kündigen,"Hallo,
-Bitte bsetätigen Sie die Kündigung meines Vertrags zum nächsten Monat.
-
-Viele Grüße
-Amir Schmiedt
-Hellwigweg 4-2, 11290 Berlin",dev
-T00013,2026-09-01 09:56:00,C01187,form,Moving house,"Hello,
-We are moving recently. What happens with my contract and the solar system?
-
-Best regards
-Lucy James
-lucy.james77@example.org",dev
-T00014,2026-09-01 11:49:00,C00840,email,bill question,"Hello,
-my electricity bill went up a lot, can you explain what happened? My IBAN: DE36 4063 4729 5780 8759 12
-
-Best regards
-Sean Jennings
-Gisela-Ernst-Weg 41-25, 14070 Berlin",dev
-T00015,2026-09-01 13:22:00,C00651,chat,Change tariff,"I would like to switch from the fixed price to the dynamic tariff, please.",dev
-T00016,2026-09-01 15:52:00,C00915,email,Waiting for install,"Hello,
-We are waiting for the installation. Is there a date yet? We need to plan to be at home.
-
-Best regards
-Gerdi Hörle
-Buchholzstr. 21/15, 61721 Burglengenfeld
-Customer no. KD-266262",dev
-T00017,2026-09-01 17:51:00,C01912,chat,Problem Speicher,Seit seit ein paar Tagen ist der Speicher immer bei null Prozent. Was ist da los (Heinz Dieter Nette),dev
-T00018,2026-09-01 18:25:00,C02444,chat,bill question,"my electricity bill went up a lot, can you explain what happened? I am really fed up with this, unacceptable service. (Dylan Morris)",dev
-T00019,2026-09-01 18:50:00,C01826,email,Tarifwechsel,"Hallo,
+Toralf Haase
+toralf.haase39@example.org
+Kundennummer KD-264899",dev
+T00009,2026-08-31 13:03:00,C02660,email,Tarifwechsel,"Hallo,
 Ich möchte vom Festpreis in den dynamischen Tarif wechseln.
 
 Viele Grüße
-Hanns Ullmann
-hanns.ullmann50@example.org
-Kundennummer KD-963531",dev
-T00020,2026-09-01 19:22:00,C00509,chat,Wallbox lädt langsam,Mein Auto lädt im Solarmodus sehr langsam. Ist das normal?,dev
+Raisa Bachmann
+raisa.bachmann50@example.org
+Kundennummer KD-443033",dev
+T00010,2026-08-31 13:21:00,C00865,form,Ablesung,"Hallo,
+zählerstand von zähler 1ESY8290435 ist 34809. bitte eintragen
+
+Viele Grüße
+Carla Sontag
+0206 1776072
+carla.sontag30@example.org
+Jurij-Ebert-Weg 78, 62566 Schleiz",dev
+T00011,2026-08-31 14:04:00,C01295,form,Lebensdauer Speicher,"Hallo,
+Wie lange hält mein Speicher und was deckt die Garantie ab?
+
+Viele Grüße
+Veli Wagner",dev
+T00012,2026-08-31 14:36:00,C00822,chat,feed in tariff not paid,"feed in money still not on my account, what is the status",dev
+T00013,2026-08-31 15:28:00,C00538,email,Module reinigen?,"Hallo,
+Muss ich meine Solarmodule reinigen? Sie sehen staubig aus.
+
+Viele Grüße
+Matteo Oderwald
++49 171 99072651
+matteo.oderwald7@example.org",dev
+T00014,2026-08-31 15:58:00,C00614,form,Cancellation,"Hello,
+Please confirm the cancellation of my contract as of next month.
+
+Best regards
+Mary Norton
++49 152 80816916
+mary.norton11@example.org
+Customer no. KD-905428",dev
+T00015,2026-08-31 16:04:00,C02348,email,Umzug,"Hallo,
+Wir ziehen seit Montag um. Was passiert mit meinem Vertrag und der Anlage? Ich bin wirklich sauer, unverschämter Service.
+
+Viele Grüße
+Bela Jockel
+bela.jockel66@example.org
+Kundennummer KD-191766",dev
+T00016,2026-08-31 16:59:00,C00134,email,Ladestand,"Hallo,
+Der Ladestand bleibt bei null, das Haus zieht nur Netzstrom.
+
+Viele Grüße
+Peggy Wilms
+peggy.wilms86@example.org",dev
+T00017,2026-08-31 17:36:00,C02513,form,Roof job,"Hello,
+When are you coming to do the roof job? We need to know if we must take a day off.
+
+Best regards
+Chloe Townsend
+0227 2083559
+Customer no. KD-601994",dev
+T00018,2026-08-31 21:00:00,C02821,email,Geld für meinen Solarstrom,"Hallo,
+Ich habe das Geld für den ins Netz gelieferten Strom noch nicht bekommen. Und noch was: Kann ich später eine Wallbox dazu bekommen?
+
+Viele Grüße
+Andrew Reinhardt
+andrew.reinhardt47@example.org
+Hübelstraße 62, 13228 Berlin
+Kundennummer KD-496945",dev
+T00019,2026-09-01 09:28:00,C00187,form,Cannot log in,"Hello,
+I can't log in to the app anymore, password not accepted.
+
+Best regards
+Sergej Gierschner
+Customer no. KD-295172",dev
+T00020,2026-09-01 09:39:00,C01508,form,Gutschrift fehlt,"Hallo,
+Die Gutschrift für den letzten Monat fhelt auf meinem Konto. Übrigens, ist es normal, dass die Module staubig sind?
+
+Viele Grüße
+Hildegard Geisel
++49 156 47073496",dev

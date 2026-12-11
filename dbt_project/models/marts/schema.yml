@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: fct_ticket_outcomes
+    description: One row per ticket and mode with proposed vs true outcome, latency and cost.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ["ticket_id", "mode"]
+    columns:
+      - name: action
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["AUTO_RESOLVE", "ROUTE", "ESCALATE"]
+      - name: team
+        tests:
+          - accepted_values:
+              arguments:
+                values: ["installation_scheduling", "field_service", "billing", "metering_grid", "contract_changes"]
+  - name: mart_support_kpis_weekly
+    description: Week x mode KPIs.
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ["ticket_week", "mode"]
+      - share_between_0_and_1:
+          arguments:
+            columns: ["auto_resolve_coverage", "auto_resolve_precision", "escalation_recall", "misroute_rate"]
+  - name: mart_intent_opportunity
+    description: Intent x mode volume and minutes saved per week (simulated assumptions).
+    tests:
+      - unique_combination:
+          arguments:
+            columns: ["intent", "mode"]
+      - share_between_0_and_1:
+          arguments:
+            columns: ["share_auto_resolved_correctly"]

@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: energy
+    database: energy
+    schema: main
+    tables:
+      - name: tickets
+      - name: labels
+  - name: proposals
+    database: proposals
+    schema: main
+    tables:
+      - name: proposals

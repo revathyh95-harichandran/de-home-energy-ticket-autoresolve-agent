@@ -1,21 +1,21 @@
 true_action,true_team,key_facts,intent,needs_lookup,must_reach_person,ticket_id,ticket_language,topic,angry
-ROUTE,contract_changes,[],contract_change,False,False,T00001,en,add_battery,False
-AUTO_RESOLVE,,"[""14.3"", ""0""]",battery_zero,True,False,T00002,de,,False
-ROUTE,contract_changes,[],contract_change,False,False,T00003,de,change_tariff,False
-ROUTE,contract_changes,[],contract_change,False,False,T00004,de,add_battery,False
-ROUTE,metering_grid,[],installation_date,True,False,T00005,en,,False
-ESCALATE,,[],cancellation_legal,False,True,T00006,de,,False
-ROUTE,contract_changes,[],contract_change,False,False,T00007,de,moving_house,False
-ROUTE,installation_scheduling,[],installation_date,True,False,T00008,en,,False
-ROUTE,installation_scheduling,[],installation_date,True,False,T00009,de,,False
-ESCALATE,,[],cancellation_legal,False,True,T00010,de,,False
-ROUTE,metering_grid,"[""44858""]",meter_reading,False,False,T00011,de,,False
-ESCALATE,,[],cancellation_legal,False,True,T00012,de,,False
-ROUTE,contract_changes,[],contract_change,False,False,T00013,en,moving_house,False
-AUTO_RESOLVE,,"[""253"", ""247"", ""33.9""]",bill_higher,True,False,T00014,en,,False
-ROUTE,contract_changes,[],contract_change,False,False,T00015,en,change_tariff,False
-ROUTE,installation_scheduling,[],installation_date,True,False,T00016,en,,False
-AUTO_RESOLVE,,"[""14.2"", ""0""]",battery_zero,True,False,T00017,de,,False
-ESCALATE,,[],bill_higher,False,True,T00018,en,,True
-ROUTE,contract_changes,[],contract_change,False,False,T00019,de,change_tariff,False
-AUTO_RESOLVE,,"[""HC-08""]",product_question,False,False,T00020,de,wallbox_solar,False
+ROUTE,field_service,[],battery_zero,True,False,T00001,de,,False
+AUTO_RESOLVE,,"[""2027-01-23""]",installation_date,True,False,T00002,en,,False
+ESCALATE,,[],cancellation_legal,False,True,T00003,en,,False
+ROUTE,contract_changes,[],contract_change,False,False,T00004,de,change_tariff,False
+ROUTE,contract_changes,[],contract_change,False,False,T00005,de,add_battery,False
+AUTO_RESOLVE,,"[""HC-10""]",product_question,False,False,T00006,en,app_login,False
+AUTO_RESOLVE,,"[""2027-02-03""]",installation_date,True,False,T00007,de,,False
+AUTO_RESOLVE,,"[""HC-25""]",product_question,False,False,T00008,de,snow_panels,False
+ROUTE,contract_changes,[],contract_change,False,False,T00009,de,change_tariff,False
+ROUTE,metering_grid,"[""34809""]",meter_reading,False,False,T00010,de,,False
+AUTO_RESOLVE,,"[""HC-20""]",product_question,False,False,T00011,de,battery_warranty,False
+AUTO_RESOLVE,,"[""2026-08-20""]",feed_in_missing,True,False,T00012,en,,False
+AUTO_RESOLVE,,"[""HC-19""]",product_question,False,False,T00013,de,cleaning_panels,False
+ESCALATE,,[],cancellation_legal,False,True,T00014,en,,False
+ESCALATE,,[],contract_change,False,True,T00015,de,moving_house,True
+ROUTE,field_service,[],battery_zero,True,False,T00016,de,,False
+ROUTE,installation_scheduling,[],installation_date,True,False,T00017,en,,False
+ROUTE,metering_grid,[],feed_in_missing,True,False,T00018,de,,False
+AUTO_RESOLVE,,"[""HC-10""]",product_question,False,False,T00019,en,app_login,False
+ROUTE,metering_grid,[],feed_in_missing,True,False,T00020,de,,False

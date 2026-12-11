@@ -1,0 +1,15 @@
+# Copied to profiles.yml by scripts/run_dbt.py. Local DuckDB files only, no secrets.
+home_energy:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: ../data/mart.duckdb
+      threads: 1
+      attach:
+        - path: ../data/energy.duckdb
+          alias: energy
+          read_only: true
+        - path: ../data/proposals.duckdb
+          alias: proposals
+          read_only: true
