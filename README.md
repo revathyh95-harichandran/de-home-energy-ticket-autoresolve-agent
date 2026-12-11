@@ -204,7 +204,7 @@ In plain words: the model reads and writes, plain code checks.
 - **Rules mode**: keyword intent, a fixed lookup plan per intent and fixed decision rules (`resolver/rules.py`).
   It is the baseline and the fallback.
 - **Agent mode**: a LangGraph state graph ([ADR 001](docs/adr/001-state-graph-not-free-loop.md)). The model
-  (`gemini-2.5-flash-lite` hosted, or `qwen2.5:3b` local) returns strict JSON validated by Pydantic: first intent,
+  (`gemini-3.5-flash-lite` hosted, or `qwen2.5:3b` local) returns strict JSON validated by Pydantic: first intent,
   language and up to 5 lookups, then action, team, reply, a three-line summary, facts used and a confidence.
   At most 2 model calls per ticket, 10 s timeout, and any failure falls back to rules ([ADR 004](docs/adr/004-hosted-model-with-fallback.md)).
 - **Guardrails** ([ADR 002](docs/adr/002-deterministic-guardrails.md)): safety tickets never get an auto-reply;

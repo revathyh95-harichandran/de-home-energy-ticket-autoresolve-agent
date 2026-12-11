@@ -34,8 +34,10 @@ class LLMClient:
         self.used_files: list[Path] = []  # cache files read or written, so they can become test fixtures
         self.client = None
         if not self.offline:
+            # Newer Google keys are only accepted in Google's own header, so the key is sent there as well.
+            headers = {"x-goog-api-key": self.api_key} if settings.get("provider") == "google" else None
             self.client = openai.OpenAI(base_url=settings["base_url"], api_key=self.api_key,
-                                        timeout=settings["timeout_s"], max_retries=0)
+                                        timeout=settings["timeout_s"], max_retries=0, default_headers=headers)
 
     def cache_key(self, messages: list[dict]) -> str:
         """Hash the model id, temperature and messages; the same prompt gives the same key."""

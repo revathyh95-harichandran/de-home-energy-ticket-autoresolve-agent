@@ -24,7 +24,7 @@ data:
 model:
   provider: google
   # Exact model id is pinned here and checked against the provider's model list.
-  model_id: gemini-2.5-flash-lite
+  model_id: gemini-3.5-flash-lite
   base_url: https://generativelanguage.googleapis.com/v1beta/openai/
   api_key_env: GOOGLE_API_KEY
   timeout_s: 10
@@ -32,9 +32,9 @@ model:
   requests_per_minute: 8
   max_retries: 6
   # List price used only to estimate cost; the free tier itself costs 0.
-  price_usd_per_1m_input: 0.10
-  price_usd_per_1m_output: 0.40
-  price_source: https://ai.google.dev/gemini-api/docs/pricing
+  price_usd_per_1m_input: 0.30
+  price_usd_per_1m_output: 2.50
+  price_source: https://aistudio.google.com/docs/pricing
   price_checked_on: "2026-12-11"
 
 # Local model through Ollama (same OpenAI-compatible interface, runs on the laptop, no cost).
