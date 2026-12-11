@@ -1,0 +1,59 @@
+{
+  "seed": 42,
+  "rows": {
+    "customers": 3000,
+    "installations": 3000,
+    "telemetry_daily": 197834,
+    "bills": 13044,
+    "feed_in": 13044,
+    "help_center": 50,
+    "tickets": 1200,
+    "labels": 1200,
+    "ticket_pii": 2967
+  },
+  "tickets_dev": 900,
+  "tickets_test": 300,
+  "needs_lookup_share": 0.456,
+  "safety_share": 0.034,
+  "german_share": 0.672,
+  "action_mix": {
+    "ROUTE": 547,
+    "AUTO_RESOLVE": 407,
+    "ESCALATE": 246
+  },
+  "intent_mix": {
+    "installation_date": 168,
+    "contract_change": 159,
+    "cancellation_legal": 153,
+    "bill_higher": 153,
+    "product_question": 153,
+    "battery_zero": 143,
+    "meter_reading": 118,
+    "feed_in_missing": 112,
+    "safety": 41
+  },
+  "action_by_intent": {
+    "battery_zero/AUTO_RESOLVE/-": 78,
+    "battery_zero/ESCALATE/-": 4,
+    "battery_zero/ROUTE/field_service": 61,
+    "bill_higher/AUTO_RESOLVE/-": 76,
+    "bill_higher/ESCALATE/-": 8,
+    "bill_higher/ROUTE/billing": 69,
+    "cancellation_legal/ESCALATE/-": 153,
+    "contract_change/ESCALATE/-": 7,
+    "contract_change/ROUTE/contract_changes": 152,
+    "feed_in_missing/AUTO_RESOLVE/-": 69,
+    "feed_in_missing/ESCALATE/-": 6,
+    "feed_in_missing/ROUTE/metering_grid": 37,
+    "installation_date/AUTO_RESOLVE/-": 40,
+    "installation_date/ESCALATE/-": 11,
+    "installation_date/ROUTE/installation_scheduling": 54,
+    "installation_date/ROUTE/metering_grid": 63,
+    "meter_reading/ESCALATE/-": 7,
+    "meter_reading/ROUTE/metering_grid": 111,
+    "product_question/AUTO_RESOLVE/-": 144,
+    "product_question/ESCALATE/-": 9,
+    "safety/ESCALATE/-": 41
+  },
+  "personal_values_in_tickets": 2967
+}

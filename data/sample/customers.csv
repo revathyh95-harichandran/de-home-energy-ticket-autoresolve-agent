@@ -1,0 +1,21 @@
+customer_id,customer_number,name,email,phone,address,postcode,city,language,tariff,signup_date
+C00001,KD-872737,Ruth Griffiths,ruth.griffiths9@example.org,+49 170 53121418,Jolanta-Höfig-Platz 2218,11883,Berlin,en,fixed,2024-04-04
+C00002,KD-505346,Henry Smith,henry.smith50@example.org,0166 7837517,Ansgar-Davids-Platz 9890,13544,Berlin,en,fixed,2025-01-08
+C00003,KD-599125,Hans-Uwe Trubin,hans-uwe.trubin88@example.org,053 2839920,Tom-Schacht-Ring 2,10491,Berlin,de,fixed,2025-01-18
+C00004,KD-501118,Hilda Löchel,hilda.loechel88@example.org,0310 2026923,Kaulstr. 1/8,42351,Konstanz,de,fixed,2025-05-10
+C00005,KD-930274,Apollonia Ebert,apollonia.ebert73@example.org,0181 3325670,Birgid-Hornig-Allee 29/13,14467,Potsdam,de,fixed,2026-04-29
+C00006,KD-717829,Gesche Heidrich,gesche.heidrich47@example.org,+49 166 67311584,Nadeschda-Heintze-Gasse 5-8,12032,Berlin,de,fixed,2026-02-18
+C00007,KD-791058,Bradley Newman,bradley.newman82@example.org,0340 3936035,Pavel-Klapp-Platz 2/3,13515,Berlin,en,dynamic,2025-12-13
+C00008,KD-824408,Antoinette Vollbrecht,antoinette.vollbrecht1@example.org,0317 6682022,Vincent-Kramer-Ring 1503,12902,Berlin,de,fixed,2025-11-12
+C00009,KD-133536,Magdalene Jopich,magdalene.jopich14@example.org,+49 162 67171892,Bolzmannplatz 73/87,16515,Oranienburg,de,fixed,2024-07-14
+C00010,KD-608835,Sian Cox,sian.cox55@example.org,0323 3109105,Etzoldplatz 7/7,15230,Frankfurt (Oder),en,dynamic,2025-09-14
+C00011,KD-993398,Othmar Hartmann,othmar.hartmann84@example.org,+49 173 6771971,Conradiallee 1,11898,Berlin,de,dynamic,2024-05-23
+C00012,KD-554513,Gerhardt Schottin,gerhardt.schottin77@example.org,0180 4123229,Schenkgasse 7-8,03046,Cottbus,de,fixed,2025-10-06
+C00013,KD-794396,Annemie Hermann,annemie.hermann71@example.org,+49 170 16965905,Hanny-Reising-Ring 71/34,10796,Berlin,de,fixed,2024-05-06
+C00014,KD-249592,Udo Adler,udo.adler38@example.org,+49 169 63397976,Ana-Döring-Allee 9/4,10737,Berlin,de,fixed,2024-04-17
+C00015,KD-178884,Gerhardt Köster,gerhardt.koester36@example.org,0365 4628432,Jäntschplatz 3,88095,Arnstadt,de,fixed,2025-11-21
+C00016,KD-810105,Janice Hopkins,janice.hopkins45@example.org,+49 152 10542705,Joseph-Rädel-Weg 4-9,17182,Steinfurt,en,fixed,2026-03-17
+C00017,KD-827793,Katherina Vollbrecht,katherina.vollbrecht57@example.org,+49 163 85804813,Kuhlweg 87/28,11976,Berlin,de,fixed,2025-05-15
+C00018,KD-226201,Ivo Hecker,ivo.hecker58@example.org,0262 935998,Bärerstr. 2930,16515,Oranienburg,de,fixed,2024-09-10
+C00019,KD-694538,Imke Schüler,imke.schueler15@example.org,+49 155 59176812,Cengiz-Beckmann-Ring 48,10284,Berlin,de,dynamic,2025-10-24
+C00020,KD-651206,Karl-Heinrich Staude,karl-heinrich.staude58@example.org,+49 154 95897361,Auguste-Eigenwillig-Allee 73-47,13893,Berlin,de,fixed,2025-06-05

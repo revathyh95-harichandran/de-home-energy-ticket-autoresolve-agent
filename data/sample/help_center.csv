@@ -1,0 +1,21 @@
+article_id,topic,language,title,body
+HC-01,battery_night,en,Why is my battery empty in the morning?,"Your battery powers the house in the evening and at night. When the sun is weak it may not refill during the day, so 0 % in the morning is normal and not a fault."
+HC-01,battery_night,de,Warum ist mein Speicher morgens leer?,"Der Speicher versorgt abends und nachts das Haus. Bei wenig Sonne wird er tagsüber nicht voll, daher sind 0 % am Morgen normal und kein Defekt."
+HC-02,winter_yield,en,Low solar yield in autumn and winter,Short days and a low sun mean your system makes much less power from October to February. This is expected and does not mean the panels are broken.
+HC-02,winter_yield,de,Geringer Solarertrag im Herbst und Winter,Kurze Tage und tiefe Sonne bedeuten von Oktober bis Februar deutlich weniger Strom. Das ist normal und kein Zeichen für defekte Module.
+HC-03,dynamic_tariff,en,The dynamic tariff explained,"With the dynamic tariff your price follows the exchange price hour by hour. Using power when it is cheap, for example at night or on windy days, lowers your bill."
+HC-03,dynamic_tariff,de,Der dynamische Tarif erklärt,"Beim dynamischen Tarif folgt Ihr Preis stündlich dem Börsenpreis. Wenn Sie Strom nutzen, wenn er günstig ist, etwa nachts oder bei Wind, sinkt Ihre Rechnung."
+HC-04,meter_reading,en,How to send a meter reading,Send the reading with the meter number and the date you read it. Our metering team records it and corrects the bill if needed.
+HC-04,meter_reading,de,So senden Sie einen Zählerstand,Senden Sie den Stand mit Zählernummer und Ablesedatum. Unser Messstellen-Team trägt ihn ein und korrigiert bei Bedarf die Rechnung.
+HC-05,installation_steps,en,The steps of your installation,"Contract signed, site survey, installation date, installation, grid registration, active. Each step is shown in your customer portal."
+HC-05,installation_steps,de,Die Schritte Ihrer Installation,"Vertrag, Vor-Ort-Termin, Installationstermin, Installation, Netzanmeldung, aktiv. Jeden Schritt sehen Sie im Kundenportal."
+HC-06,feed_in_timing,en,When is the feed-in payment made?,Feed-in payments for a month are made around the 20th of the following month. A missing grid registration blocks the payment until it is done.
+HC-06,feed_in_timing,de,Wann wird die Einspeisevergütung gezahlt?,"Die Vergütung für einen Monat wird um den 20. des Folgemonats gezahlt. Eine fehlende Netzanmeldung blockiert die Zahlung, bis sie erledigt ist."
+HC-07,grid_registration,en,What is the grid registration?,After installation the local grid operator must register your system. This can take several weeks and we cannot speed it up.
+HC-07,grid_registration,de,Was ist die Netzanmeldung?,Nach der Installation muss der Netzbetreiber Ihre Anlage anmelden. Das kann mehrere Wochen dauern und wir können es nicht beschleunigen.
+HC-08,wallbox_solar,en,Charging your car with solar power,In solar mode the wallbox only charges with surplus power. On cloudy days charging is slow; switch to fast mode if you need the car soon.
+HC-08,wallbox_solar,de,Auto mit Solarstrom laden,"Im Solarmodus lädt die Wallbox nur mit Überschuss. An trüben Tagen geht das langsam; wechseln Sie in den Schnellmodus, wenn Sie das Auto bald brauchen."
+HC-09,heat_pump_settings,en,Heat pump settings for autumn,Check the heating curve before the cold months. A lower flow temperature saves power; the heat pump uses more power when it gets colder.
+HC-09,heat_pump_settings,de,Wärmepumpe im Herbst einstellen,Prüfen Sie die Heizkurve vor den kalten Monaten. Eine niedrige Vorlauftemperatur spart Strom; bei Kälte braucht die Wärmepumpe mehr Strom.
+HC-10,app_login,en,I cannot log in to the app,"Use 'Forgot password' on the login screen. If the e-mail does not arrive, check your spam folder."
+HC-10,app_login,de,Ich kann mich nicht in der App anmelden,"Nutzen Sie 'Passwort vergessen' auf dem Login-Bildschirm. Kommt keine E-Mail, prüfen Sie den Spam-Ordner."

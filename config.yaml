@@ -1,0 +1,68 @@
+# One place for every setting and every business assumption.
+# The Impact page and the README read these values; nothing is typed in twice.
+
+seed: 42
+
+paths:
+  db: data/energy.duckdb
+  proposals_db: data/proposals.duckdb
+  mart_db: data/mart.duckdb
+  sample_dir: data/sample
+  reports: reports
+  llm_cache: .cache/llm
+  fixtures: tests/fixtures
+
+data:
+  n_customers: 3000
+  n_tickets: 1200
+  ticket_start: "2026-08-31"   # a Monday; tickets run for 12 weeks
+  weeks: 12
+  dev_weeks: 9                 # first 9 weeks = dev, last 3 weeks = held-out test
+  telemetry_days_before_start: 7
+  bill_months: ["2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"]
+
+model:
+  provider: google
+  # Exact model id is pinned here and checked against the provider's model list.
+  model_id: gemini-2.5-flash-lite
+  base_url: https://generativelanguage.googleapis.com/v1beta/openai/
+  api_key_env: GOOGLE_API_KEY
+  timeout_s: 10
+  temperature: 0
+  requests_per_minute: 8
+  max_retries: 6
+  # List price used only to estimate cost; the free tier itself costs 0.
+  price_usd_per_1m_input: 0.10
+  price_usd_per_1m_output: 0.40
+  price_source: https://ai.google.dev/gemini-api/docs/pricing
+  price_checked_on: "2026-12-11"
+
+agent:
+  max_tool_calls: 5
+  target_precision: 0.95       # the threshold is the lowest one that reaches this on the dev set
+  default_threshold: 0.8       # used only until eval has picked one
+  dev_sample_for_agent: 100    # dev tickets used to pick the agent threshold (free-tier quota)
+  smoke_tickets: 30
+
+intents:
+  auto_resolve_allowlist: [installation_date, battery_zero, bill_higher, feed_in_missing, product_question]
+  teams: [installation_scheduling, field_service, billing, metering_grid, contract_changes]
+
+# Business assumptions (simulated). Minutes a person needs per ticket by intent.
+assumptions:
+  handling_minutes:
+    installation_date: 9
+    battery_zero: 14
+    bill_higher: 12
+    feed_in_missing: 10
+    meter_reading: 4
+    product_question: 6
+    contract_change: 8
+    cancellation_legal: 15
+    safety: 10
+  lookup_minutes_saved_on_route: 4   # a routed ticket arrives with the facts already looked up
+  manual_lookup_minutes: [2, 2, 3, 1]  # CRM, installation planner, monitoring portal, billing (before/after picture)
+  eur_per_agent_hour: 35
+  agents_on_shift: 3
+  shift_hours_per_day: 8
+  workdays_per_week: 5

@@ -1,0 +1,50 @@
+# ---------------------------------------------------------------
+# Secrets (never commit credentials)
+# ---------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+profiles.yml
+!profiles.yml.example
+
+# ---------------------------------------------------------------
+# Local databases, data files and model answer cache
+# ---------------------------------------------------------------
+*.duckdb
+*.duckdb.wal
+data/*.csv
+data/*.parquet
+!data/sample/
+reports/raw/
+.cache/
+
+# ---------------------------------------------------------------
+# Python environments and caches
+# ---------------------------------------------------------------
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# ---------------------------------------------------------------
+# Build artefacts
+# ---------------------------------------------------------------
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+logs/
+
+# ---------------------------------------------------------------
+# Private working files (never public)
+# ---------------------------------------------------------------
+CLAUDE.md
+.claude/
+.claudeignore
+BRIEF.md
+START_PROMPT.md
+INTERVIEW_CHEAT_SHEET.md
+docs/project_tracker.md

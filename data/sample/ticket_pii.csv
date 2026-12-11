@@ -1,0 +1,21 @@
+ticket_id,kind,value
+T00001,name,Willi Hettner
+T00001,customer_number,KD-887574
+T00002,name,Daniele Weitzel
+T00002,phone,0352 1862094
+T00002,email,daniele.weitzel39@example.org
+T00003,name,Sören Henschel
+T00003,phone,042 7411622
+T00005,name,Malcolm Kerr
+T00006,name,Vittorio Thies
+T00006,phone,0163 7824984
+T00007,name,Bernward Kensy
+T00007,phone,+49 171 82825563
+T00007,email,bernward.kensy37@example.org
+T00007,address,Isidor-Schäfer-Ring 8/5
+T00007,postcode,90522
+T00008,name,Owen Davison
+T00008,email,owen.davison93@example.org
+T00009,name,Hans-Ludwig Hövel
+T00009,customer_number,KD-565024
+T00010,name,Edit Radisch
