@@ -2,6 +2,26 @@
  "confidence": 0.95,
  "resamples": 1000,
  "modes": {
+  "agent_local": {
+   "auto_resolve_coverage": {
+    "point": 0.0,
+    "low": 0.0,
+    "high": 0.0,
+    "defined_in": 1000
+   },
+   "auto_resolve_precision": {
+    "point": null,
+    "low": null,
+    "high": null,
+    "defined_in": 0
+   },
+   "escalation_recall": {
+    "point": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "defined_in": 1000
+   }
+  },
   "rules": {
    "auto_resolve_coverage": {
     "point": 0.0,

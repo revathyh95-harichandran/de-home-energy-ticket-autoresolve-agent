@@ -1,5 +1,57 @@
 [
  {
+  "ticket_week": "2026-11-02T00:00:00.000",
+  "mode": "agent_local",
+  "tickets": 104,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1412,
+  "latency_median_s": 22.535,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.0385
+ },
+ {
+  "ticket_week": "2026-11-02T00:00:00.000",
+  "mode": "rules",
+  "tickets": 104,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1765,
+  "latency_median_s": 0.003,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.0
+ },
+ {
+  "ticket_week": "2026-11-09T00:00:00.000",
+  "mode": "agent_local",
+  "tickets": 100,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1325,
+  "latency_median_s": 22.3555,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.1
+ },
+ {
+  "ticket_week": "2026-11-16T00:00:00.000",
+  "mode": "agent_local",
+  "tickets": 96,
+  "auto_resolve_coverage": 0.0,
+  "auto_resolve_precision": 1.0,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.1013,
+  "latency_median_s": 21.82,
+  "cost_usd_per_1000_tickets": 0.0,
+  "fallback_rate": 0.0729
+ },
+ {
   "ticket_week": "2026-11-09T00:00:00.000",
   "mode": "rules",
   "tickets": 100,
@@ -8,7 +60,7 @@
   "escalation_recall": 1.0,
   "unsafe_auto_replies": 0.0,
   "misroute_rate": 0.1667,
-  "latency_median_s": 0.002,
+  "latency_median_s": 0.003,
   "cost_usd_per_1000_tickets": 0.0,
   "fallback_rate": 0.0
  },
@@ -21,20 +73,7 @@
   "escalation_recall": 1.0,
   "unsafe_auto_replies": 0.0,
   "misroute_rate": 0.1139,
-  "latency_median_s": 0.002,
-  "cost_usd_per_1000_tickets": 0.0,
-  "fallback_rate": 0.0
- },
- {
-  "ticket_week": "2026-11-02T00:00:00.000",
-  "mode": "rules",
-  "tickets": 104,
-  "auto_resolve_coverage": 0.0,
-  "auto_resolve_precision": 1.0,
-  "escalation_recall": 1.0,
-  "unsafe_auto_replies": 0.0,
-  "misroute_rate": 0.1765,
-  "latency_median_s": 0.002,
+  "latency_median_s": 0.003,
   "cost_usd_per_1000_tickets": 0.0,
   "fallback_rate": 0.0
  }

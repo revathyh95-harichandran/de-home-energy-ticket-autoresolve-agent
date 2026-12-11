@@ -1,6 +1,6 @@
 {
  "label": "simulated, assumptions in config.yaml",
- "mode": "rules",
+ "mode": "agent_local",
  "tickets": 1200,
  "weeks": 12,
  "factor": 1.0,
@@ -12,14 +12,14 @@
   "staff_hours": 197.3
  },
  "after": {
-  "median_first_response_h": 1.83,
-  "p90_first_response_h": 8.13,
-  "mean_backlog_end_of_day": 14.1,
+  "median_first_response_h": 1.8,
+  "p90_first_response_h": 7.94,
+  "mean_backlog_end_of_day": 13.8,
   "max_backlog_end_of_day": 42,
-  "staff_hours": 171.8
+  "staff_hours": 169.2
  },
- "hours_saved_per_month": 9.2,
- "eur_saved_per_month": 322.0,
+ "hours_saved_per_month": 10.1,
+ "eur_saved_per_month": 355.0,
  "sensitivity": [
   {
    "factor": 0.5,
@@ -31,14 +31,14 @@
     "staff_hours": 98.6
    },
    "after": {
-    "median_first_response_h": 0.4,
-    "p90_first_response_h": 3.7,
+    "median_first_response_h": 0.39,
+    "p90_first_response_h": 3.67,
     "mean_backlog_end_of_day": 10.3,
     "max_backlog_end_of_day": 42,
-    "staff_hours": 86.9
+    "staff_hours": 85.6
    },
-   "hours_saved_per_month": 4.2,
-   "eur_saved_per_month": 148.0
+   "hours_saved_per_month": 4.7,
+   "eur_saved_per_month": 164.0
   },
   {
    "factor": 1.0,
@@ -50,14 +50,14 @@
     "staff_hours": 197.3
    },
    "after": {
-    "median_first_response_h": 1.83,
-    "p90_first_response_h": 8.13,
-    "mean_backlog_end_of_day": 14.1,
+    "median_first_response_h": 1.8,
+    "p90_first_response_h": 7.94,
+    "mean_backlog_end_of_day": 13.8,
     "max_backlog_end_of_day": 42,
-    "staff_hours": 171.8
+    "staff_hours": 169.2
    },
-   "hours_saved_per_month": 9.2,
-   "eur_saved_per_month": 322.0
+   "hours_saved_per_month": 10.1,
+   "eur_saved_per_month": 355.0
   },
   {
    "factor": 1.5,
@@ -69,20 +69,20 @@
     "staff_hours": 295.9
    },
    "after": {
-    "median_first_response_h": 17.57,
-    "p90_first_response_h": 32.95,
-    "mean_backlog_end_of_day": 49.3,
-    "max_backlog_end_of_day": 93,
-    "staff_hours": 256.7
+    "median_first_response_h": 14.73,
+    "p90_first_response_h": 28.75,
+    "mean_backlog_end_of_day": 42.6,
+    "max_backlog_end_of_day": 82,
+    "staff_hours": 252.8
    },
-   "hours_saved_per_month": 14.2,
-   "eur_saved_per_month": 495.0
+   "hours_saved_per_month": 15.6,
+   "eur_saved_per_month": 545.0
   }
  ],
  "after_outcome_counts": {
   "auto_ok": 0,
   "auto_wrong": 0,
-  "route_ok": 412,
-  "manual": 788
+  "route_ok": 450,
+  "manual": 750
  }
 }

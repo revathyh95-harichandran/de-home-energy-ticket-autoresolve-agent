@@ -20,17 +20,18 @@ case straight to a person.
 > **What it does.** Hides personal data, catches safety words first, lets a language model understand the
 > ticket and choose read-only lookups, proposes an action, and lets plain-code guardrails have the last word.
 >
-> **Results on 300 held-out tickets (Rules):**
-> 1. Rules mode auto-resolves nothing: no confidence threshold reached the 95 % full-precision target (picked on all 900 dev tickets), so everything is routed or escalated.
+> **Results on 300 held-out tickets (Agent (local model)):**
+> 1. The local-model agent auto-resolves nothing: no confidence threshold reached the 95 % full-precision target (picked on a fixed random 100 of the 900 dev tickets), so everything is routed or escalated.
 > 2. Escalation recall 100 %, 0 unsafe auto-replies.
 > 3. Right action and team on the same tickets, split by whether the answer needs account data:
 >
 > | Right action and team | Needs a lookup | Text is enough |
 > |---|---|---|
+> | local-model agent | 31 % | 78 % |
 > | text-only ML | 42 % | 100 % |
 > | rules | 23 % | 81 % |
 >
-> Cost: 0.00 USD per 1,000 tickets at list price; median 0.01 s per ticket.
+> Cost: 0.00 USD per 1,000 tickets at list price; median 22.39 s per ticket.
 
 ## Before and after
 
@@ -87,27 +88,27 @@ sequenceDiagram
 In plain words: the same 300 tickets from the last 3 weeks went through each mode;
 thresholds were picked on earlier weeks only. Full tables: [reports/eval.md](reports/eval.md).
 
-| KPI | Rules | Text-only ML |
-|---|---|---|
-| Right action and team | 52 % | 71 % |
-| Auto-resolved (coverage) | 0 % | 37 % |
-| Full precision (decision + grounded reply) | n/a | n/a |
-| Decision-only precision (reply not checked) | n/a | 64 % |
-| Routing macro-F1 | 0.47 | 0.50 |
-| Misroute rate | 58 % | 35 % |
-| Escalation recall | 100 % | 100 % |
-| Unsafe auto-replies | 0 | 0 |
-| Grounding errors in drafts | 0 % | n/a |
-| Fallback rate | 0 % | 0 % |
-| Median latency (s) | 0.01 | 0.01 |
-| p95 latency (s) | 0.02 | 0.01 |
-| USD per 1,000 tickets (list price) | 0.00 | 0.00 |
+| KPI | Rules | Text-only ML | Agent (local model) |
+|---|---|---|---|
+| Right action and team | 52 % | 71 % | 54 % |
+| Auto-resolved (coverage) | 0 % | 37 % | 0 % |
+| Full precision (decision + grounded reply) | n/a | n/a | n/a |
+| Decision-only precision (reply not checked) | n/a | 64 % | n/a |
+| Routing macro-F1 | 0.47 | 0.50 | 0.53 |
+| Misroute rate | 58 % | 35 % | 55 % |
+| Escalation recall | 100 % | 100 % | 100 % |
+| Unsafe auto-replies | 0 | 0 | 0 |
+| Grounding errors in drafts | 0 % | n/a | 7 % |
+| Fallback rate | 0 % | 0 % | 7 % |
+| Median latency (s) | 0.00 | 0.00 | 22.39 |
+| p95 latency (s) | 0.01 | 0.00 | 35.56 |
+| USD per 1,000 tickets (list price) | 0.00 | 0.00 | 0.00 |
 
 ![Right action and team by ticket type](docs/images/accuracy_by_group.png)
 
 ![Precision vs coverage](docs/images/precision_coverage.png)
 
-**Key finding.** On tickets that need account data, text-only ML beats rules (42 % vs 23 %). On tickets where the text is enough, text-only ML beats rules (100 % vs 81 %). Text-only ML, which never looks at account data, gets 42 % of the lookup tickets right and 100 % of the others: the right answer to 'my battery shows 0 %' is not in the text.
+**Key finding.** On tickets that need account data, the local-model agent beats rules (31 % vs 23 %). On tickets where the text is enough, rules beats the local-model agent (81 % vs 78 %). Text-only ML, which never looks at account data, gets 42 % of the lookup tickets right and 100 % of the others: the right answer to 'my battery shows 0 %' is not in the text.
 
 ## Skills shown
 
@@ -131,25 +132,24 @@ In plain words: where to look in the repo for each skill.
 In plain words: a real example from the test set, step by step (full version in
 [notebooks/walkthrough.ipynb](notebooks/walkthrough.ipynb)).
 
-Ticket T00985, rules mode:
+Ticket T00962, agent_local mode:
 
 ```text
-Subject: 0% battery
+Subject: No charge stored
 Hello,
-Battery at 0 percent the whole day, I thought it should be full by noon?
+The app shows no charge stored at all, the house runs on grid power all the time.
 
 Best regards
 [NAME]
-[PHONE]
 [EMAIL]
-[ADDRESS], [POSTCODE] Berlin
+Customer no. [CUSTOMER_NUMBER]
 ```
 
-- Masking replaced 5 personal values.
+- Masking replaced 3 personal values.
 - Safety rule: no hit. Intent: `battery_zero`.
 - Lookups: get_device_health, search_help_center.
-- Reply: "We checked your system: no error codes, and the inverter is online. Over the last days your panels made 5.1 kWh per day on average and the battery went down to 0.0 %. With little sun the battery empties at night, which is normal (HC-01)."
-- Action: ROUTE in 0.078 s.
+- Reply: "The app shows no charge stored because the battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0. This is normal. If you need further assistance, you can refer to the article [HC-01]."
+- Action: ROUTE in 22.469 s.
 
 ## How to run
 
@@ -227,12 +227,13 @@ In plain words: what worked, what did not, and why.
 |---|---|---|
 | Rules | 23 % | 81 % |
 | Text-only ML | 42 % | 100 % |
+| Agent (local model) | 31 % | 78 % |
 
-- Auto-resolve coverage: text-only ML beats rules (37 % vs 0 %).
-- Routing macro-F1: text-only ML beats rules (50 % vs 47 %).
-- Escalation recall: rules and text-only ML are level (100 % vs 100 %).
-- Grounding: 0 % of the reply drafts from rules had a number or date not found in the lookups; the grounding guardrail turned those into routed drafts instead of replies.
-- Fallback: 0 % of tickets fell back to rules (timeout, error or invalid JSON).
+- Auto-resolve coverage: the local-model agent and rules are level (0 % vs 0 %).
+- Routing macro-F1: the local-model agent beats rules (53 % vs 47 %).
+- Escalation recall: the local-model agent and rules are level (100 % vs 100 %).
+- Grounding: 7 % of the reply drafts from the local-model agent had a number or date not found in the lookups; the grounding guardrail turned those into routed drafts instead of replies.
+- Fallback: 7 % of tickets fell back to rules (timeout, error or invalid JSON).
 - Rules auto-resolve nothing: on dev tickets their best precision stayed below the 95 % target, mostly because a keyword such as 'battery' also appears in warranty or offer questions.
 - Bootstrap 95 % interval for coverage: 0 % to 0 % (1,000 resamples).
 
@@ -263,7 +264,7 @@ In plain words: what this project does not prove.
 - One author, no user research, no real support team reviewed the replies.
 - The business case is simulated; the assumptions are in `config.yaml`.
 - It runs locally; it is not deployed or load-tested.
-
+- The local-model agent threshold was picked on a fixed random 100 of the 900 dev tickets (the local model is slow on a laptop), not all of them, so the threshold is less certain.
 
 ## What I'd build next
 

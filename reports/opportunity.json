@@ -1,16 +1,6 @@
 [
  {
-  "mode": "rules",
-  "intent": "safety",
-  "tickets": 8,
-  "tickets_per_week": 2.6667,
-  "handling_minutes": 10,
-  "share_auto_resolved_correctly": 0.0,
-  "minutes_saved_per_week": 0.0,
-  "eur_saved_per_week": 0.0
- },
- {
-  "mode": "rules",
+  "mode": "agent_local",
   "intent": "product_question",
   "tickets": 29,
   "tickets_per_week": 9.6667,
@@ -21,13 +11,13 @@
  },
  {
   "mode": "rules",
-  "intent": "contract_change",
-  "tickets": 39,
-  "tickets_per_week": 13.0,
-  "handling_minutes": 8,
+  "intent": "feed_in_missing",
+  "tickets": 28,
+  "tickets_per_week": 9.3333,
+  "handling_minutes": 10,
   "share_auto_resolved_correctly": 0.0,
-  "minutes_saved_per_week": 52.0,
-  "eur_saved_per_week": 30.3333
+  "minutes_saved_per_week": 5.3333,
+  "eur_saved_per_week": 3.1111
  },
  {
   "mode": "rules",
@@ -40,14 +30,44 @@
   "eur_saved_per_week": 13.2222
  },
  {
+  "mode": "agent_local",
+  "intent": "feed_in_missing",
+  "tickets": 28,
+  "tickets_per_week": 9.3333,
+  "handling_minutes": 10,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 10.6667,
+  "eur_saved_per_week": 6.2222
+ },
+ {
   "mode": "rules",
+  "intent": "product_question",
+  "tickets": 29,
+  "tickets_per_week": 9.6667,
+  "handling_minutes": 6,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
+ },
+ {
+  "mode": "agent_local",
+  "intent": "safety",
+  "tickets": 8,
+  "tickets_per_week": 2.6667,
+  "handling_minutes": 10,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
+ },
+ {
+  "mode": "agent_local",
   "intent": "bill_higher",
   "tickets": 36,
   "tickets_per_week": 12.0,
   "handling_minutes": 12,
   "share_auto_resolved_correctly": 0.0,
-  "minutes_saved_per_week": 2.6667,
-  "eur_saved_per_week": 1.5556
+  "minutes_saved_per_week": 10.6667,
+  "eur_saved_per_week": 6.2222
  },
  {
   "mode": "rules",
@@ -70,14 +90,24 @@
   "eur_saved_per_week": 0.0
  },
  {
-  "mode": "rules",
-  "intent": "feed_in_missing",
-  "tickets": 28,
-  "tickets_per_week": 9.3333,
-  "handling_minutes": 10,
+  "mode": "agent_local",
+  "intent": "installation_date",
+  "tickets": 46,
+  "tickets_per_week": 15.3333,
+  "handling_minutes": 9,
   "share_auto_resolved_correctly": 0.0,
-  "minutes_saved_per_week": 5.3333,
-  "eur_saved_per_week": 3.1111
+  "minutes_saved_per_week": 21.3333,
+  "eur_saved_per_week": 12.4444
+ },
+ {
+  "mode": "agent_local",
+  "intent": "battery_zero",
+  "tickets": 48,
+  "tickets_per_week": 16.0,
+  "handling_minutes": 14,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 20.0,
+  "eur_saved_per_week": 11.6667
  },
  {
   "mode": "rules",
@@ -88,5 +118,65 @@
   "share_auto_resolved_correctly": 0.0,
   "minutes_saved_per_week": 16.0,
   "eur_saved_per_week": 9.3333
+ },
+ {
+  "mode": "agent_local",
+  "intent": "meter_reading",
+  "tickets": 29,
+  "tickets_per_week": 9.6667,
+  "handling_minutes": 4,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 37.3333,
+  "eur_saved_per_week": 21.7778
+ },
+ {
+  "mode": "agent_local",
+  "intent": "cancellation_legal",
+  "tickets": 37,
+  "tickets_per_week": 12.3333,
+  "handling_minutes": 15,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
+ },
+ {
+  "mode": "rules",
+  "intent": "bill_higher",
+  "tickets": 36,
+  "tickets_per_week": 12.0,
+  "handling_minutes": 12,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 2.6667,
+  "eur_saved_per_week": 1.5556
+ },
+ {
+  "mode": "rules",
+  "intent": "contract_change",
+  "tickets": 39,
+  "tickets_per_week": 13.0,
+  "handling_minutes": 8,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 52.0,
+  "eur_saved_per_week": 30.3333
+ },
+ {
+  "mode": "agent_local",
+  "intent": "contract_change",
+  "tickets": 39,
+  "tickets_per_week": 13.0,
+  "handling_minutes": 8,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 46.6667,
+  "eur_saved_per_week": 27.2222
+ },
+ {
+  "mode": "rules",
+  "intent": "safety",
+  "tickets": 8,
+  "tickets_per_week": 2.6667,
+  "handling_minutes": 10,
+  "share_auto_resolved_correctly": 0.0,
+  "minutes_saved_per_week": 0.0,
+  "eur_saved_per_week": 0.0
  }
 ]

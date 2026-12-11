@@ -1,23 +1,23 @@
 {
- "mode": "rules",
- "ticket_id": "T00985",
- "raw_text": "Subject: 0% battery\nHello,\nBattery at 0 percent the whole day, I thought it should be full by noon?\n\nBest regards\nJoanne Rees\n+49 178 88769567\njoanne.rees24@example.org\nBohnbachstr. 44/78, 13690 Berlin",
- "masked_text": "Subject: 0% battery\nHello,\nBattery at 0 percent the whole day, I thought it should be full by noon?\n\nBest regards\n[NAME]\n[PHONE]\n[EMAIL]\n[ADDRESS], [POSTCODE] Berlin",
- "personal_values_masked": 5,
+ "mode": "agent_local",
+ "ticket_id": "T00962",
+ "raw_text": "Subject: No charge stored\nHello,\nThe app shows no charge stored at all, the house runs on grid power all the time.\n\nBest regards\nBayram Wirth\nbayram.wirth47@example.org\nCustomer no. KD-357648",
+ "masked_text": "Subject: No charge stored\nHello,\nThe app shows no charge stored at all, the house runs on grid power all the time.\n\nBest regards\n[NAME]\n[EMAIL]\nCustomer no. [CUSTOMER_NUMBER]",
+ "personal_values_masked": 3,
  "safety_hits": [],
  "intent": "battery_zero",
- "language": "en",
+ "language": "de",
  "tool_calls": [
   {
    "tool": "get_device_health",
    "result": {
     "days_covered": 7,
-    "avg_pv_kwh_per_day": 5.1,
+    "avg_pv_kwh_per_day": 9.2,
     "lowest_battery_pct": 0.0,
     "highest_battery_pct": 100.0,
-    "inverter_last_seen": "2026-11-06 23:13:00",
+    "inverter_last_seen": "2026-11-05 23:26:00",
     "error_codes": [],
-    "hours_since_inverter_seen": 21.4
+    "hours_since_inverter_seen": 8.7
    }
   },
   {
@@ -25,22 +25,22 @@
    "result": {
     "articles": [
      {
+      "article_id": "HC-10",
+      "title": "Ich kann mich nicht in der App anmelden",
+      "body": "Nutzen Sie 'Passwort vergessen' auf dem Login-Bildschirm. Kommt keine E-Mail, prüfen Sie den Spam-Ordner.",
+      "score": 0.071
+     },
+     {
       "article_id": "HC-01",
-      "title": "Why is my battery empty in the morning?",
-      "body": "Your battery powers the house in the evening and at night. When the sun is weak it may not refill during the day, so 0 % in the morning is normal and not a fault.",
-      "score": 0.638
+      "title": "Warum ist mein Speicher morgens leer?",
+      "body": "Der Speicher versorgt abends und nachts das Haus. Bei wenig Sonne wird er tagsüber nicht voll, daher sind 0 % am Morgen normal und kein Defekt.",
+      "score": 0.065
      },
      {
-      "article_id": "HC-13",
-      "title": "Adding a battery later",
-      "body": "Most systems can get a battery later. Our contract team checks your inverter and sends an offer.",
-      "score": 0.26
-     },
-     {
-      "article_id": "HC-15",
-      "title": "Burning smell, smoke or water near the battery",
-      "body": "Leave the room, do not touch the device and call the emergency line. A technician will contact you the same day.",
-      "score": 0.254
+      "article_id": "HC-05",
+      "title": "Die Schritte Ihrer Installation",
+      "body": "Vertrag, Vor-Ort-Termin, Installationstermin, Installation, Netzanmeldung, aktiv. Jeden Schritt sehen Sie im Kundenportal.",
+      "score": 0.064
      }
     ]
    }
@@ -49,21 +49,23 @@
  "decision": {
   "action": "AUTO_RESOLVE",
   "team": null,
-  "reply_draft": "We checked your system: no error codes, and the inverter is online. Over the last days your panels made 5.1 kWh per day on average and the battery went down to 0.0 %. With little sun the battery empties at night, which is normal (HC-01).",
-  "confidence": 0.9,
-  "case_summary": "Issue: battery_zero\nFacts: get_device_health: {\"days_covered\": 7, \"avg_pv_kwh_per_day\": 5.1, \"lowest_battery_pct\": 0.0, \"highest_battery_pct\": 100.0, \"inverter_last_s\nNext: AUTO_RESOLVE to the customer",
+  "reply_draft": "The app shows no charge stored because the battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0. This is normal. If you need further assistance, you can refer to the article [HC-01].",
+  "case_summary": "The app shows no charge stored. The battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0.",
   "facts_used": [
-   "0",
-   "1",
-   "5.1"
-  ]
+   "days_covered",
+   "avg_pv_kwh_per_day",
+   "lowest_battery_pct",
+   "inverter_last_seen",
+   "hours_since_inverter_seen"
+  ],
+  "confidence": 0.95
  },
  "final_action": "ROUTE",
  "guardrail_notes": [
   "confidence below threshold"
  ],
- "reply": "We checked your system: no error codes, and the inverter is online. Over the last days your panels made 5.1 kWh per day on average and the battery went down to 0.0 %. With little sun the battery empties at night, which is normal (HC-01).",
- "latency_s": 0.078,
+ "reply": "The app shows no charge stored because the battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0. This is normal. If you need further assistance, you can refer to the article [HC-01].",
+ "latency_s": 22.469,
  "manual_lookup_minutes": [
   2,
   2,
