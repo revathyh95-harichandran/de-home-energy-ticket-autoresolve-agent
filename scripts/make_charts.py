@@ -114,13 +114,16 @@ def precision_coverage(report: dict) -> None:
     target = report["target_precision"]
     ax.axhline(target, color=MUTED, linestyle="--", linewidth=1)
     ax.text(0.01, target + 0.015, f"target precision {target:.0%}", fontsize=8, color=MUTED)
-    ax.set_xlim(0, 1)
-    ax.set_ylim(0, 1.05)
+    # Zoom to where the lines are (a 0-100 % axis left most of the chart empty), with a little margin.
+    curves = [p for m in modes_in(report) for p in report["modes"][m]["curve_test"] if p["precision"] is not None]
+    ax.set_xlim(0, min(1, max(p["coverage"] for p in curves) + 0.05))
+    ax.set_ylim(max(0, round(min(p["precision"] for p in curves) - 0.1, 1)), 1.0)
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
     ax.set_xlabel("share of test tickets auto-resolved", color=MUTED, fontsize=9)
     ax.set_ylabel("precision", color=MUTED, fontsize=9)
-    ax.legend(frameon=False, fontsize=8, loc="lower left")
+    # Legend below the chart, so it never covers a line.
+    ax.legend(frameon=False, fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.2))
     style(ax, "Precision vs coverage over the confidence threshold (test set)")
     save(fig, "precision_coverage.png")
 
