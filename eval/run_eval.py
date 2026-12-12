@@ -143,7 +143,10 @@ def smoke() -> int:
             }
         )
     )
-    return 0 if rows["fallback"].sum() == 0 and kpis["unsafe_auto_replies"] == 0 else 1
+    # A fallback the real run also had (timeout, invalid JSON) is expected; a missing recorded answer is not.
+    missing = rows["fallback_reason"].fillna("").str.contains("no cached answer").sum()
+    print(f"missing recorded answers: {missing}")
+    return 0 if missing == 0 and kpis["unsafe_auto_replies"] == 0 else 1
 
 
 def record_fixtures() -> None:
