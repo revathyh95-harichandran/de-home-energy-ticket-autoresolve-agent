@@ -20,7 +20,7 @@ case straight to a person.
 > **What it does.** Hides personal data, catches safety words first, lets a language model understand the
 > ticket and choose read-only lookups, proposes an action, and lets plain-code guardrails have the last word.
 >
-> **Results on {{eval.test_tickets|int}} held-out tickets ({{main_name}}):**
+> **Results on {{eval.test_tickets|int}} held-out tickets:**
 {{block:headline}}
 
 ## Before and after

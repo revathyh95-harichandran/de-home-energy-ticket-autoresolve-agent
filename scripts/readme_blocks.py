@@ -26,12 +26,13 @@ def group_acc(s: dict, mode: str, group: str):
     return s["modes"][mode]["by_group"][group]["decision_accuracy"]
 
 
-def compare(a_name: str, a, b_name: str, b) -> str:
-    """Say which of two shares is higher, in words."""
+def compare(a_name: str, a, b_name: str, b, show=None) -> str:
+    """Say which of two values is higher, in words (shown as percent unless `show` is given)."""
+    show = show or pct
     if a is None or b is None or round(a, 2) == round(b, 2):
-        return f"{a_name} and {b_name} are level ({pct(a)} vs {pct(b)})"
+        return f"{a_name} and {b_name} are level ({show(a)} vs {show(b)})"
     winner, loser = ((a_name, a), (b_name, b)) if a > b else ((b_name, b), (a_name, a))
-    return f"{winner[0]} beats {loser[0]} ({pct(winner[1])} vs {pct(loser[1])})"
+    return f"{winner[0]} beats {loser[0]} ({show(winner[1])} vs {show(loser[1])})"
 
 
 def rival(s: dict, mode: str) -> str | None:
@@ -47,6 +48,12 @@ def versus_rules(s: dict, mode: str, group: str) -> str:
     if other is None:
         return f"{NAMES[mode]} gets {pct(group_acc(s, mode, group))} right"
     return compare(NAMES[mode], group_acc(s, mode, group), NAMES[other], group_acc(s, other, group))
+
+
+def dev_precision_at(m: dict):
+    """Full precision on the dev tickets at the threshold that was picked."""
+    point = next((p for p in m.get("curve_dev", []) if p["threshold"] == m["threshold"]), None)
+    return point["precision"] if point else None
 
 
 def subject(mode: str) -> str:
@@ -69,6 +76,13 @@ def headline(s: dict) -> str:
             f"at {pct(m['auto_resolve_precision'])} full precision (decision + grounded reply), "
             f"threshold {m['threshold']} {sample}."
         )
+        dev_precision = dev_precision_at(m)
+        target = s["eval"]["target_precision"]
+        if m["auto_resolve_precision"] is not None and m["auto_resolve_precision"] < target:
+            auto += (
+                f" That is below the {pct(target)} target: on the dev sample this threshold reached "
+                f"{pct(dev_precision)}, so the small dev sample was too optimistic."
+            )
     else:
         auto = (
             f"{subject(main)} auto-resolves nothing: no confidence threshold reached the "
@@ -99,10 +113,13 @@ def headline(s: dict) -> str:
 def key_finding(s: dict) -> str:
     """The lookup vs text-only finding, worded from the numbers."""
     main = main_mode(s)
+    lookup = f"On tickets that need account data, {versus_rules(s, main, 'needs_lookup')}"
+    if "tfidf_logreg" in s["modes"] and main not in ("rules", "tfidf_logreg"):
+        agent_acc = group_acc(s, main, "needs_lookup")
+        text_acc = group_acc(s, "tfidf_logreg", "needs_lookup")
+        lookup += f", and {compare(NAMES[main], agent_acc, 'text-only ML', text_acc)}"
     lines = [
-        "**Key finding.** "
-        f"On tickets that need account data, {versus_rules(s, main, 'needs_lookup')}. "
-        f"On tickets where the text is enough, {versus_rules(s, main, 'text_is_enough')}."
+        f"**Key finding.** {lookup}. On tickets where the text is enough, {versus_rules(s, main, 'text_is_enough')}."
     ]
     if "tfidf_logreg" in s["modes"]:
         lines.append(
@@ -126,12 +143,21 @@ def evaluation_text(s: dict) -> str:
             ("route_macro_f1", "routing macro-F1"),
             ("escalation_recall", "escalation recall"),
         ):
-            out.append(f"- {label[0].upper() + label[1:]}: {compare(NAMES[main], m[key], NAMES[other], o[key])}.")
+            show = (lambda v: "n/a" if v is None else f"{v:.2f}") if key == "route_macro_f1" else None
+            out.append(f"- {label[0].upper() + label[1:]}: {compare(NAMES[main], m[key], NAMES[other], o[key], show)}.")
     out.append(
         f"- Grounding: {pct(m['grounding_error_rate'])} of the reply drafts from {NAMES[main]} had a number or date "
         "not found in the lookups; the grounding guardrail turned those into routed drafts instead of replies."
     )
     out.append(f"- Fallback: {pct(m['fallback_rate'])} of tickets fell back to rules (timeout, error or invalid JSON).")
+    target = s["eval"]["target_precision"]
+    if m["auto_resolve_precision"] is not None and m["auto_resolve_precision"] < target:
+        out.append(
+            f"- Weak spot: full precision on test is {pct(m['auto_resolve_precision'])}, below the {pct(target)} "
+            f"target, although the threshold reached {pct(dev_precision_at(m))} on "
+            f"{m['dev_tickets_used']} dev tickets. "
+            "A larger dev sample or a stricter threshold would be needed before switching auto-replies on."
+        )
     if r["auto_resolve_coverage"] == 0:
         out.append(
             f"- Rules auto-resolve nothing: on dev tickets their best precision stayed below the "

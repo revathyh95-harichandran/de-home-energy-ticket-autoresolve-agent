@@ -1,6 +1,6 @@
 {
  "label": "simulated, assumptions in config.yaml",
- "mode": "agent_local",
+ "mode": "agent",
  "tickets": 1200,
  "weeks": 12,
  "factor": 1.0,
@@ -12,14 +12,14 @@
   "staff_hours": 197.3
  },
  "after": {
-  "median_first_response_h": 1.8,
-  "p90_first_response_h": 7.94,
-  "mean_backlog_end_of_day": 13.8,
-  "max_backlog_end_of_day": 42,
-  "staff_hours": 169.2
+  "median_first_response_h": 0.0,
+  "p90_first_response_h": 4.47,
+  "mean_backlog_end_of_day": 7.8,
+  "max_backlog_end_of_day": 32,
+  "staff_hours": 120.9
  },
- "hours_saved_per_month": 10.1,
- "eur_saved_per_month": 355.0,
+ "hours_saved_per_month": 27.6,
+ "eur_saved_per_month": 966.0,
  "sensitivity": [
   {
    "factor": 0.5,
@@ -31,14 +31,14 @@
     "staff_hours": 98.6
    },
    "after": {
-    "median_first_response_h": 0.39,
-    "p90_first_response_h": 3.67,
-    "mean_backlog_end_of_day": 10.3,
-    "max_backlog_end_of_day": 42,
-    "staff_hours": 85.6
+    "median_first_response_h": 0.0,
+    "p90_first_response_h": 2.1,
+    "mean_backlog_end_of_day": 7.3,
+    "max_backlog_end_of_day": 32,
+    "staff_hours": 61.5
    },
-   "hours_saved_per_month": 4.7,
-   "eur_saved_per_month": 164.0
+   "hours_saved_per_month": 13.4,
+   "eur_saved_per_month": 469.0
   },
   {
    "factor": 1.0,
@@ -50,14 +50,14 @@
     "staff_hours": 197.3
    },
    "after": {
-    "median_first_response_h": 1.8,
-    "p90_first_response_h": 7.94,
-    "mean_backlog_end_of_day": 13.8,
-    "max_backlog_end_of_day": 42,
-    "staff_hours": 169.2
+    "median_first_response_h": 0.0,
+    "p90_first_response_h": 4.47,
+    "mean_backlog_end_of_day": 7.8,
+    "max_backlog_end_of_day": 32,
+    "staff_hours": 120.9
    },
-   "hours_saved_per_month": 10.1,
-   "eur_saved_per_month": 355.0
+   "hours_saved_per_month": 27.6,
+   "eur_saved_per_month": 966.0
   },
   {
    "factor": 1.5,
@@ -69,20 +69,20 @@
     "staff_hours": 295.9
    },
    "after": {
-    "median_first_response_h": 14.73,
-    "p90_first_response_h": 28.75,
-    "mean_backlog_end_of_day": 42.6,
-    "max_backlog_end_of_day": 82,
-    "staff_hours": 252.8
+    "median_first_response_h": 0.98,
+    "p90_first_response_h": 7.37,
+    "mean_backlog_end_of_day": 10.5,
+    "max_backlog_end_of_day": 32,
+    "staff_hours": 180.4
    },
-   "hours_saved_per_month": 15.6,
-   "eur_saved_per_month": 545.0
+   "hours_saved_per_month": 41.7,
+   "eur_saved_per_month": 1460.0
   }
  ],
  "after_outcome_counts": {
-  "auto_ok": 0,
-  "auto_wrong": 0,
-  "route_ok": 450,
-  "manual": 750
+  "auto_ok": 290,
+  "auto_wrong": 42,
+  "route_ok": 540,
+  "manual": 328
  }
 }

@@ -36,3 +36,15 @@ Ranked: unsafe auto-reply > wrong auto-reply > missed escalation > misroute > mi
 - **T00921**: routed to installation_scheduling instead of metering_grid. True intent `installation_date`, understood as `installation_date`; proposed ROUTE installation_scheduling. Tools: get_installation_status,search_help_center. Guardrails: none.
 - **T00923**: routed to installation_scheduling instead of AUTO_RESOLVE. True intent `installation_date`, understood as `installation_date`; proposed ROUTE installation_scheduling. Tools: get_installation_status,search_help_center. Guardrails: none.
 - **T00925**: routed to metering_grid instead of field_service. True intent `battery_zero`, understood as `battery_zero`; proposed ROUTE metering_grid. Tools: get_device_health,search_help_center. Guardrails: confidence below threshold.
+
+## agent (46 tickets not fully right)
+- **T00951**: wrong auto-reply (wrong action or missing facts). True intent `bill_higher`, understood as `bill_higher`; proposed AUTO_RESOLVE . Tools: get_billing_summary. Guardrails: none.
+- **T00955**: wrong auto-reply (wrong action or missing facts). True intent `bill_higher`, understood as `bill_higher`; proposed AUTO_RESOLVE . Tools: get_billing_summary,search_help_center. Guardrails: none.
+- **T00982**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status. Guardrails: none.
+- **T01017**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status. Guardrails: none.
+- **T01029**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status. Guardrails: none.
+- **T01030**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status,search_help_center. Guardrails: none.
+- **T01059**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status. Guardrails: none.
+- **T01063**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status. Guardrails: none.
+- **T01113**: wrong auto-reply (wrong action or missing facts). True intent `feed_in_missing`, understood as `feed_in_missing`; proposed AUTO_RESOLVE . Tools: get_feed_in_status. Guardrails: none.
+- **T01179**: wrong auto-reply (wrong action or missing facts). True intent `bill_higher`, understood as `bill_higher`; proposed AUTO_RESOLVE . Tools: get_billing_summary. Guardrails: none.

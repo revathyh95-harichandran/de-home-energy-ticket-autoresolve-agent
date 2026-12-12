@@ -79,19 +79,27 @@ def accuracy_by_group(report: dict) -> None:
 def precision_coverage(report: dict) -> None:
     """Lines: precision vs share auto-resolved over the threshold; the picked threshold is marked."""
     fig, ax = plt.subplots(figsize=(6.4, 3.4))
+    # The outcome at the picked threshold goes into the legend, so no text sits on top of the lines.
     for mode in modes_in(report):
         data = report["modes"][mode]
         points = [p for p in data["curve_test"] if p["precision"] is not None]
         if not points:
             continue
+        chosen = [p for p in points if p["threshold"] == data["threshold"]]
+        if chosen:
+            outcome = (
+                f"threshold {data['threshold']}: {chosen[0]['precision']:.0%} precision, "
+                f"{chosen[0]['coverage']:.0%} auto-resolved"
+            )
+        else:
+            outcome = "no threshold reached the target on dev: auto-resolves nothing"
         ax.plot(
             [p["coverage"] for p in points],
             [p["precision"] for p in points],
             color=MODE_COLOR[mode],
             linewidth=2,
-            label=MODE_NAME[mode],
+            label=f"{MODE_NAME[mode]} - {outcome}",
         )
-        chosen = [p for p in points if p["threshold"] == data["threshold"]]
         if chosen:
             ax.scatter(
                 [chosen[0]["coverage"]],
@@ -101,24 +109,6 @@ def precision_coverage(report: dict) -> None:
                 edgecolor="white",
                 linewidth=2,
                 zorder=3,
-            )
-            ax.annotate(
-                f"threshold {data['threshold']}: {chosen[0]['precision']:.0%} precision, "
-                f"{chosen[0]['coverage']:.0%} auto-resolved",
-                (chosen[0]["coverage"], chosen[0]["precision"]),
-                textcoords="offset points",
-                xytext=(6, -14),
-                fontsize=8,
-                color=TEXT,
-            )
-        elif data["threshold"] > 1:
-            ax.annotate(
-                "no threshold reached the target on dev: auto-resolves nothing",
-                (points[0]["coverage"], points[0]["precision"]),
-                textcoords="offset points",
-                xytext=(6, -14),
-                fontsize=8,
-                color=TEXT,
             )
     target = report["target_precision"]
     ax.axhline(target, color=MUTED, linestyle="--", linewidth=1)

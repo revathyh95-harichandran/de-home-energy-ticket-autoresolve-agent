@@ -794,9 +794,345 @@
       "note": "predicts action and team only; it writes no reply, so auto-replies cannot contain the facts",
       "curve_test": [],
       "curve_dev": []
+    },
+    "agent": {
+      "tickets": 300,
+      "action_accuracy": 0.8733,
+      "decision_accuracy": 0.8733,
+      "fully_correct_rate": 0.8467,
+      "auto_resolve_coverage": 0.2433,
+      "auto_resolve_precision": 0.863,
+      "auto_decision_precision": 0.9726,
+      "auto_resolved": 73,
+      "route_macro_f1": 0.808,
+      "misroute_rate": 0.2057,
+      "escalation_recall": 1.0,
+      "unsafe_auto_replies": 0,
+      "unsafe_auto_reply_rate": 0.0,
+      "grounding_error_rate": 0.1825,
+      "latency_median_s": 1.754,
+      "latency_p95_s": 6.877,
+      "model_calls_per_ticket": 1.94,
+      "tokens_in_per_ticket": 1291.3,
+      "tokens_out_per_ticket": 231.4,
+      "cost_usd_per_1000_tickets": 0.9659,
+      "fallback_rate": 0.0167,
+      "threshold": 0.85,
+      "dev_tickets_used": 100,
+      "confusion": {
+        "AUTO_RESOLVE": {
+          "AUTO_RESOLVE": 71,
+          "ROUTE": 36,
+          "ESCALATE": 0
+        },
+        "ROUTE": {
+          "AUTO_RESOLVE": 2,
+          "ROUTE": 139,
+          "ESCALATE": 0
+        },
+        "ESCALATE": {
+          "AUTO_RESOLVE": 0,
+          "ROUTE": 0,
+          "ESCALATE": 52
+        }
+      },
+      "by_group": {
+        "needs_lookup": {
+          "tickets": 152,
+          "action_accuracy": 0.75,
+          "decision_accuracy": 0.75,
+          "fully_correct_rate": 0.6974,
+          "auto_resolve_coverage": 0.2961,
+          "auto_resolve_precision": 0.7778,
+          "auto_decision_precision": 0.9556,
+          "auto_resolved": 45,
+          "route_macro_f1": 0.6004,
+          "misroute_rate": 0.3364,
+          "escalation_recall": null,
+          "unsafe_auto_replies": 0,
+          "unsafe_auto_reply_rate": null
+        },
+        "text_is_enough": {
+          "tickets": 148,
+          "action_accuracy": 1.0,
+          "decision_accuracy": 1.0,
+          "fully_correct_rate": 1.0,
+          "auto_resolve_coverage": 0.1892,
+          "auto_resolve_precision": 1.0,
+          "auto_decision_precision": 1.0,
+          "auto_resolved": 28,
+          "route_macro_f1": 0.4,
+          "misroute_rate": 0.0,
+          "escalation_recall": 1.0,
+          "unsafe_auto_replies": 0,
+          "unsafe_auto_reply_rate": 0.0
+        }
+      },
+      "by_intent": {
+        "battery_zero": {
+          "tickets": 48,
+          "fully_correct_rate": 0.7083,
+          "auto_resolved_correct": 7
+        },
+        "bill_higher": {
+          "tickets": 36,
+          "fully_correct_rate": 0.6111,
+          "auto_resolved_correct": 15
+        },
+        "cancellation_legal": {
+          "tickets": 37,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        },
+        "contract_change": {
+          "tickets": 39,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        },
+        "feed_in_missing": {
+          "tickets": 28,
+          "fully_correct_rate": 0.6071,
+          "auto_resolved_correct": 9
+        },
+        "installation_date": {
+          "tickets": 46,
+          "fully_correct_rate": 0.8478,
+          "auto_resolved_correct": 4
+        },
+        "meter_reading": {
+          "tickets": 29,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        },
+        "product_question": {
+          "tickets": 29,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 28
+        },
+        "safety": {
+          "tickets": 8,
+          "fully_correct_rate": 1.0,
+          "auto_resolved_correct": 0
+        }
+      },
+      "curve_dev": [
+        {
+          "threshold": 0.0,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.05,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.1,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.15,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.2,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.25,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.3,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.35,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.45,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.55,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.65,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.75,
+          "coverage": 0.29,
+          "precision": 0.8966
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.28,
+          "precision": 0.9286
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 0.27,
+          "precision": 0.963
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 0.27,
+          "precision": 0.963
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 0.27,
+          "precision": 0.963
+        },
+        {
+          "threshold": 1.0,
+          "coverage": 0.24,
+          "precision": 1.0
+        }
+      ],
+      "curve_test": [
+        {
+          "threshold": 0.0,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.05,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.1,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.15,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.2,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.25,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.3,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.35,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.4,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.45,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.5,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.55,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.6,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.65,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.7,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.75,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.8,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.85,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.9,
+          "coverage": 0.2433,
+          "precision": 0.863
+        },
+        {
+          "threshold": 0.95,
+          "coverage": 0.2267,
+          "precision": 0.9118
+        },
+        {
+          "threshold": 1.0,
+          "coverage": 0.2033,
+          "precision": 0.9508
+        }
+      ],
+      "model_id": "gemini-3.5-flash-lite"
     }
   },
   "test_tickets": 300,
-  "evaluated_on": "2026-12-11",
+  "evaluated_on": "2026-12-12",
   "target_precision": 0.95
 }

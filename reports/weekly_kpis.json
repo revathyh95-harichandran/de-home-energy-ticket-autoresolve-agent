@@ -1,6 +1,45 @@
 [
  {
   "ticket_week": "2026-11-02T00:00:00.000",
+  "mode": "agent",
+  "tickets": 104,
+  "auto_resolve_coverage": 0.2596,
+  "auto_resolve_precision": 0.8889,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.0,
+  "latency_median_s": 2.2445,
+  "cost_usd_per_1000_tickets": 0.9564,
+  "fallback_rate": 0.0192
+ },
+ {
+  "ticket_week": "2026-11-09T00:00:00.000",
+  "mode": "agent",
+  "tickets": 100,
+  "auto_resolve_coverage": 0.23,
+  "auto_resolve_precision": 0.7826,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.0,
+  "latency_median_s": 1.603,
+  "cost_usd_per_1000_tickets": 0.9729,
+  "fallback_rate": 0.02
+ },
+ {
+  "ticket_week": "2026-11-16T00:00:00.000",
+  "mode": "agent",
+  "tickets": 96,
+  "auto_resolve_coverage": 0.2396,
+  "auto_resolve_precision": 0.913,
+  "escalation_recall": 1.0,
+  "unsafe_auto_replies": 0.0,
+  "misroute_rate": 0.0,
+  "latency_median_s": 1.7065,
+  "cost_usd_per_1000_tickets": 0.9689,
+  "fallback_rate": 0.0104
+ },
+ {
+  "ticket_week": "2026-11-02T00:00:00.000",
   "mode": "agent_local",
   "tickets": 104,
   "auto_resolve_coverage": 0.0,

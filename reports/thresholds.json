@@ -1,5 +1,6 @@
 {
   "rules": 1.01,
   "agent_local": 1.01,
-  "tfidf_logreg": null
+  "tfidf_logreg": null,
+  "agent": 0.85
 }

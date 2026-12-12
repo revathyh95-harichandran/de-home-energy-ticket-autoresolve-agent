@@ -1,12 +1,12 @@
 {
- "mode": "agent_local",
+ "mode": "agent",
  "ticket_id": "T00962",
  "raw_text": "Subject: No charge stored\nHello,\nThe app shows no charge stored at all, the house runs on grid power all the time.\n\nBest regards\nBayram Wirth\nbayram.wirth47@example.org\nCustomer no. KD-357648",
  "masked_text": "Subject: No charge stored\nHello,\nThe app shows no charge stored at all, the house runs on grid power all the time.\n\nBest regards\n[NAME]\n[EMAIL]\nCustomer no. [CUSTOMER_NUMBER]",
  "personal_values_masked": 3,
  "safety_hits": [],
  "intent": "battery_zero",
- "language": "de",
+ "language": "en",
  "tool_calls": [
   {
    "tool": "get_device_health",
@@ -19,53 +19,25 @@
     "error_codes": [],
     "hours_since_inverter_seen": 8.7
    }
-  },
-  {
-   "tool": "search_help_center",
-   "result": {
-    "articles": [
-     {
-      "article_id": "HC-10",
-      "title": "Ich kann mich nicht in der App anmelden",
-      "body": "Nutzen Sie 'Passwort vergessen' auf dem Login-Bildschirm. Kommt keine E-Mail, prüfen Sie den Spam-Ordner.",
-      "score": 0.071
-     },
-     {
-      "article_id": "HC-01",
-      "title": "Warum ist mein Speicher morgens leer?",
-      "body": "Der Speicher versorgt abends und nachts das Haus. Bei wenig Sonne wird er tagsüber nicht voll, daher sind 0 % am Morgen normal und kein Defekt.",
-      "score": 0.065
-     },
-     {
-      "article_id": "HC-05",
-      "title": "Die Schritte Ihrer Installation",
-      "body": "Vertrag, Vor-Ort-Termin, Installationstermin, Installation, Netzanmeldung, aktiv. Jeden Schritt sehen Sie im Kundenportal.",
-      "score": 0.064
-     }
-    ]
-   }
   }
  ],
  "decision": {
   "action": "AUTO_RESOLVE",
   "team": null,
-  "reply_draft": "The app shows no charge stored because the battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0. This is normal. If you need further assistance, you can refer to the article [HC-01].",
-  "case_summary": "The app shows no charge stored. The battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0.",
+  "reply_draft": "An empty battery at night is normal when there is little sun. Over the last 7 days, your average solar generation was 9.2 kWh per day and your lowest battery percentage reached 0.0 %. If you have further questions, please check our help center.",
+  "case_summary": "Customer reported battery not charging.\nInverter seen recently with no error codes and normal daily solar generation.\nAuto-resolved explaining normal night-time battery depletion with usage stats.",
   "facts_used": [
-   "days_covered",
-   "avg_pv_kwh_per_day",
-   "lowest_battery_pct",
-   "inverter_last_seen",
-   "hours_since_inverter_seen"
+   "avg_pv_kwh_per_day: 9.2",
+   "lowest_battery_pct: 0.0",
+   "hours_since_inverter_seen: 8.7",
+   "error_codes: []"
   ],
-  "confidence": 0.95
+  "confidence": 1.0
  },
- "final_action": "ROUTE",
- "guardrail_notes": [
-  "confidence below threshold"
- ],
- "reply": "The app shows no charge stored because the battery is empty at night with little sun. The average solar kWh per day is 9.2 and the lowest battery % is 0.0. This is normal. If you need further assistance, you can refer to the article [HC-01].",
- "latency_s": 22.469,
+ "final_action": "AUTO_RESOLVE",
+ "guardrail_notes": [],
+ "reply": "An empty battery at night is normal when there is little sun. Over the last 7 days, your average solar generation was 9.2 kWh per day and your lowest battery percentage reached 0.0 %. If you have further questions, please check our help center.",
+ "latency_s": 2.24,
  "manual_lookup_minutes": [
   2,
   2,

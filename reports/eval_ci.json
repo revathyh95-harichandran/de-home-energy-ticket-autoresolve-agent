@@ -22,6 +22,26 @@
     "defined_in": 1000
    }
   },
+  "agent": {
+   "auto_resolve_coverage": {
+    "point": 0.2433,
+    "low": 0.1933,
+    "high": 0.2933,
+    "defined_in": 1000
+   },
+   "auto_resolve_precision": {
+    "point": 0.863,
+    "low": 0.7753,
+    "high": 0.9403,
+    "defined_in": 1000
+   },
+   "escalation_recall": {
+    "point": 1.0,
+    "low": 1.0,
+    "high": 1.0,
+    "defined_in": 1000
+   }
+  },
   "rules": {
    "auto_resolve_coverage": {
     "point": 0.0,
@@ -45,7 +65,7 @@
   "tfidf_logreg": {
    "auto_resolve_coverage": {
     "point": 0.3733,
-    "low": 0.32,
+    "low": 0.3167,
     "high": 0.43,
     "defined_in": 1000
    },
