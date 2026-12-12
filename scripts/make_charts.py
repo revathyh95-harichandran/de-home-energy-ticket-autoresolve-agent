@@ -71,7 +71,8 @@ def accuracy_by_group(report: dict) -> None:
     ax.set_xticks(range(len(groups)), ["needs a lookup", "text is enough"])
     ax.set_ylim(0, 1.1)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.legend(frameon=False, fontsize=8, ncol=len(modes), loc="upper left")
+    # Legend below the axis labels, so it never sits on top of a bar or its label.
+    ax.legend(frameon=False, fontsize=8, ncol=len(modes), loc="upper center", bbox_to_anchor=(0.5, -0.12))
     style(ax, f"Right action and team, {report['test_tickets']} held-out tickets")
     save(fig, "accuracy_by_group.png")
 
