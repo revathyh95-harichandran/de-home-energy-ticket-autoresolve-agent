@@ -1,14 +1,21 @@
 # Home-energy ticket auto-resolve agent
 
-![Agent console](docs/screenshots/agent_console.png)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB) ![LangGraph](https://img.shields.io/badge/LangGraph-state%20graph-1C3C3C) ![FastAPI](https://img.shields.io/badge/FastAPI-API-009688) ![dbt](https://img.shields.io/badge/dbt-duckdb-FF694B) ![tests](https://img.shields.io/badge/tests-37%20pytest-brightgreen) ![CI](https://github.com/revathyh95-harichandran/de-home-energy-ticket-autoresolve-agent/actions/workflows/ci.yml/badge.svg)
 
-![Impact page with the precision vs coverage slider](docs/screenshots/impact.png)
+**Most tickets at a home-energy provider can be answered from data the company already has.
+This agent masks personal data and checks devices and bills through read-only lookups.
+It answers only when the facts back it up. On {{eval.test_tickets|int}} held-out tickets needing account data,
+it gets action and team right {{eval.modes.agent.by_group.needs_lookup.decision_accuracy|pct}} of the time. Keyword rules get {{eval.modes.rules.by_group.needs_lookup.decision_accuracy|pct}}. Every safety ticket
+goes to a person.**
 
-![Before and after: one ticket by hand vs through the pipeline](reports/before_after.png)
+| Agent console: proposal, lookups and reply draft | Before → After: one ticket by hand vs through the pipeline |
+|---|---|
+| ![Agent console](docs/screenshots/agent_console.png) | ![Before and after](reports/before_after.png) |
 
-Reads home-energy support tickets, checks the customer's installation, device and billing data through
-read-only lookups, answers the simple ones, routes the rest with a ready summary, and sends every safety
-case straight to a person.
+**Stack:** Python 3.11 · LangGraph · Pydantic · Gemini (hosted, free tier) · Ollama (local) · FastAPI · DuckDB ·
+dbt-duckdb · scikit-learn (TF-IDF baseline) · Streamlit · pytest · GitHub Actions
+
+Built by **Revathy Harichandran** · [LinkedIn](https://www.linkedin.com/in/revathy-harichandran) · [GitHub](https://github.com/revathyh95-harichandran)
 
 > **Read this in {{facts.readme_read_seconds}} seconds**
 >
@@ -83,6 +90,8 @@ thresholds were picked on earlier weeks only. Full tables: [reports/eval.md](rep
 ![Right action and team by ticket type](docs/images/accuracy_by_group.png)
 
 ![Precision vs coverage](docs/images/precision_coverage.png)
+
+![Impact page with the precision vs coverage slider](docs/screenshots/impact.png)
 
 {{block:key_finding}}
 
