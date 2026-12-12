@@ -168,18 +168,26 @@ def opportunity(report: dict) -> None:
 
 
 def cost_latency(report: dict) -> None:
-    """Two small charts side by side (never one dual-axis chart): cost per 1,000 tickets and median latency."""
-    modes = modes_in(report)
-    fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.8))
-    for ax, key, title, fmt in (
-        (axes[0], "cost_usd_per_1000_tickets", "USD per 1,000 tickets (list price)", "{:.2f}"),
-        (axes[1], "latency_median_s", "Median seconds per ticket", "{:.2f}"),
+    """Two small charts stacked (never one dual-axis chart): cost per 1,000 tickets and median latency.
+
+    Horizontal bars keep the mode names level, so no label runs into the next chart.
+    """
+    modes = list(reversed(modes_in(report)))  # first mode on top
+    fig, axes = plt.subplots(2, 1, figsize=(6.4, 4.0))
+    for ax, key, title in (
+        (axes[0], "cost_usd_per_1000_tickets", "USD per 1,000 tickets (list price)"),
+        (axes[1], "latency_median_s", "Median seconds per ticket"),
     ):
         values = [report["modes"][m][key] for m in modes]
-        bars = ax.bar([MODE_NAME[m] for m in modes], values, color=[MODE_COLOR[m] for m in modes], width=0.6)
-        ax.bar_label(bars, labels=[fmt.format(v) for v in values], fontsize=8, color=TEXT, padding=2)
+        bars = ax.barh([MODE_NAME[m] for m in modes], values, color=[MODE_COLOR[m] for m in modes], height=0.6)
+        # A tiny non-zero value printed as 0.00 looks like missing data, so it says "< 0.01" instead.
+        labels = ["< 0.01" if 0 < v < 0.005 else f"{v:.2f}" for v in values]
+        ax.bar_label(bars, labels=labels, fontsize=8, color=TEXT, padding=3)
+        ax.set_xlim(0, max(values) * 1.15 or 1)
         style(ax, title)
-        ax.tick_params(axis="x", labelrotation=20, labelsize=8)
+        ax.grid(axis="y", visible=False)
+        ax.grid(axis="x", color=GRID, linewidth=0.8)
+    fig.tight_layout(h_pad=1.5)
     save(fig, "cost_latency.png")
 
 
